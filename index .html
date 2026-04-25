@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cemilefendi · Ürün Dashboard</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #F0EBE3;
+  color: #1A1208;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: #2A1F12;
+  color: #F0EBE3;
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+  border-bottom: 2px solid #B85C3C;
+}
+.topbar-brand {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #E8D5BA;
+  flex-shrink: 0;
+}
+.topbar-brand span { color: #B85C3C; }
+
+.topbar-search {
+  flex: 1;
+  max-width: 380px;
+  position: relative;
+}
+.topbar-search input {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(232,213,186,0.2);
+  border-radius: 6px;
+  padding: 7px 12px 7px 34px;
+  color: #F0EBE3;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  outline: none;
+}
+.topbar-search input::placeholder { color: rgba(232,213,186,0.4); }
+.topbar-search input:focus { border-color: #B85C3C; }
+.topbar-search svg {
+  position: absolute; left: 10px; top: 50%;
+  transform: translateY(-50%);
+  color: rgba(232,213,186,0.4);
+}
+
+.topbar-stats {
+  display: flex;
+  gap: 20px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.topbar-stat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: rgba(232,213,186,0.7);
+}
+.topbar-stat strong {
+  color: #E8D5BA;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.btn-export {
+  background: #B85C3C;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.btn-export:hover { background: #9A4A2E; }
+.btn-export:disabled { background: #7A6B55; cursor: default; }
+
+/* ── LAYOUT ── */
+.layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #2A1F12;
+  overflow-y: auto;
+  padding: 12px 0;
+  border-right: 1px solid rgba(232,213,186,0.1);
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(232,213,186,0.2); border-radius: 2px; }
+
+.sidebar-section {
+  padding: 6px 12px 4px;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(232,213,186,0.3);
+  font-weight: 700;
+}
+
+.cat-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 9px 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: rgba(232,213,186,0.65);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  transition: all 0.15s;
+  gap: 10px;
+  line-height: 1.3;
+}
+.cat-btn:hover {
+  background: rgba(232,213,186,0.06);
+  color: #E8D5BA;
+}
+.cat-btn.active {
+  background: rgba(184,92,60,0.18);
+  color: #E8D5BA;
+  border-left: 3px solid #B85C3C;
+  padding-left: 13px;
+}
+.cat-btn .cat-name { flex: 1; }
+.cat-btn .cat-count {
+  font-size: 10px;
+  background: rgba(232,213,186,0.1);
+  color: rgba(232,213,186,0.5);
+  padding: 1px 6px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.cat-btn.active .cat-count {
+  background: rgba(184,92,60,0.3);
+  color: #E8D5BA;
+}
+.cat-btn .cat-sel {
+  font-size: 10px;
+  color: #B85C3C;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── CONTENT ── */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #F0EBE3;
+}
+
+.content-header {
+  padding: 16px 24px 12px;
+  border-bottom: 1px solid rgba(42,31,18,0.1);
+  background: #F0EBE3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.content-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2A1F12;
+}
+.content-sub {
+  font-size: 11px;
+  color: #7A6B55;
+  margin-top: 2px;
+}
+.content-header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-sel-all {
+  background: transparent;
+  border: 1px solid rgba(42,31,18,0.2);
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: #5D3F26;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-sel-all:hover { background: rgba(42,31,18,0.06); }
+
+.selected-badge {
+  background: #B85C3C;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  display: none;
+}
+.selected-badge.show { display: inline-block; }
+
+/* ── PRODUCT TABLE ── */
+.product-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+.product-scroll::-webkit-scrollbar { width: 6px; }
+.product-scroll::-webkit-scrollbar-track { background: transparent; }
+.product-scroll::-webkit-scrollbar-thumb { background: rgba(42,31,18,0.15); border-radius: 3px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #EDE4D8;
+}
+thead th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7A6B55;
+  border-bottom: 1px solid rgba(42,31,18,0.12);
+}
+thead th:first-child { width: 48px; text-align: center; }
+thead th:last-child { width: 120px; }
+
+tbody tr {
+  border-bottom: 1px solid rgba(42,31,18,0.06);
+  transition: background 0.1s;
+  cursor: pointer;
+}
+tbody tr:hover { background: rgba(184,92,60,0.05); }
+tbody tr.selected { background: rgba(184,92,60,0.08); }
+tbody tr.hidden { display: none; }
+
+tbody td {
+  padding: 11px 16px;
+  font-size: 13px;
+  color: #2A1F12;
+}
+tbody td:first-child {
+  text-align: center;
+  padding: 11px 8px;
+}
+
+/* Checkbox */
+.cb {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  accent-color: #B85C3C;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 600;
+  background: rgba(93,107,62,0.1);
+  color: #5D6B3E;
+}
+.tag.esans { background: rgba(184,92,60,0.1); color: #B85C3C; }
+.tag.dokme { background: rgba(42,31,18,0.08); color: #5D3F26; }
+.tag.orika { background: rgba(93,107,62,0.12); color: #4A7A2A; }
+.tag.baharat { background: rgba(184,150,60,0.12); color: #8A6B1A; }
+.tag.cocuk { background: rgba(60,120,184,0.1); color: #3C78B8; }
+.tag.karısım { background: rgba(120,60,184,0.1); color: #7830A0; }
+
+.price-cell {
+  font-weight: 700;
+  font-size: 13px;
+  color: #2A1F12;
+}
+
+/* ── SEÇIM PANELİ ── */
+.selection-panel {
+  position: fixed;
+  bottom: 0;
+  left: 240px;
+  right: 0;
+  background: #2A1F12;
+  color: #E8D5BA;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transform: translateY(100%);
+  transition: transform 0.25s ease;
+  border-top: 2px solid #B85C3C;
+  z-index: 50;
+}
+.selection-panel.show { transform: translateY(0); }
+.selection-panel-text { flex: 1; font-size: 13px; }
+.selection-panel-text strong { color: #fff; font-size: 16px; }
+.btn-clear {
+  background: transparent;
+  border: 1px solid rgba(232,213,186,0.3);
+  color: rgba(232,213,186,0.7);
+  border-radius: 5px;
+  padding: 7px 14px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-clear:hover { border-color: rgba(232,213,186,0.6); color: #E8D5BA; }
+.btn-export-panel {
+  background: #B85C3C;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-export-panel:hover { background: #9A4A2E; }
+
+/* ── BOŞ DURUM ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: #B8A48C;
+  font-size: 14px;
+  gap: 8px;
+}
+.empty-state svg { opacity: 0.3; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-brand">Cemil<span>efendi</span></div>
+  <div class="topbar-search">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Ürün ara...">
+  </div>
+  <div class="topbar-stats">
+    <div class="topbar-stat">
+      <strong id="statTotal">1119</strong> ürün
+    </div>
+    <div class="topbar-stat">
+      <strong id="statCats">27</strong> kategori
+    </div>
+    <div class="topbar-stat">
+      <strong id="statSelected">0</strong> seçili
+    </div>
+  </div>
+  <button class="btn-export" id="topExportBtn" onclick="exportSelected()" disabled>
+    ⬇ En Çok Satanları İndir
+  </button>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SİDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-section">Kategoriler</div>
+  </nav>
+
+  <!-- İÇERİK -->
+  <div class="content">
+    <div class="content-header">
+      <div>
+        <div class="content-title" id="contentTitle">Kategori seçin</div>
+        <div class="content-sub" id="contentSub">Sol menüden bir kategori seçerek ürünleri listeleyin</div>
+      </div>
+      <div class="content-header-right">
+        <span class="selected-badge" id="selectedBadge">0 seçili</span>
+        <button class="btn-sel-all" id="selAllBtn" onclick="selectAllVisible()">Tümünü Seç</button>
+        <button class="btn-sel-all" onclick="clearAllVisible()">Seçimi Kaldır</button>
+      </div>
+    </div>
+
+    <div class="product-scroll" id="productScroll">
+      <div class="empty-state">
+        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+        Sol menüden kategori seçin
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEÇİM PANELİ -->
+<div class="selection-panel" id="selectionPanel">
+  <div class="selection-panel-text">
+    <strong id="panelCount">0</strong> ürün seçildi — En çok satanlar listesi hazır
+  </div>
+  <button class="btn-clear" onclick="clearAll()">Tümünü Temizle</button>
+  <button class="btn-export-panel" onclick="exportSelected()">⬇ CSV İndir</button>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════
+// VERİ
+// ════════════════════════════════════════════════════════════
+const data = [
+  { id:"yag-20", name:"20 ml Bitkisel Yağlar", meta:"12'li koli · 20 ml", products:[
+    {n:"Acı Badem Yağı",p:120,t:"Soğuk pres"},{n:"Adaçayı Yağı",p:160,t:"Uçucu"},
+    {n:"Aloevera Yağı (Sarı Sabır)",p:100,t:"Maserasyon"},{n:"Anason Yağı",p:150,t:"Uçucu"},
+    {n:"Ardıç Yağı",p:160,t:"Uçucu"},{n:"Argan Yağı",p:150,t:"Soğuk pres"},
+    {n:"Aspir Yağı",p:70,t:"Soğuk pres"},{n:"Avokado Yağı",p:100,t:"Soğuk pres"},
+    {n:"Aynı Sefa Yağı",p:90,t:"Maserasyon"},{n:"Bergamut Aroması",p:100,t:"Aroma"},
+    {n:"Biberiye Yağı",p:150,t:"Uçucu"},{n:"Buğday Yağı",p:100,t:"Soğuk pres"},
+    {n:"Çam Terebentin Esansı",p:90,t:"Esans"},{n:"Çay Ağacı Yağı",p:150,t:"Uçucu"},
+    {n:"Çemen Yağı",p:90,t:"Soğuk pres"},{n:"Çilek Aroması",p:100,t:"Aroma"},
+    {n:"Çin Yağı",p:180,t:"Uçucu"},{n:"Defne Yağı",p:300,t:"Uçucu"},
+    {n:"Fesleğen Yağı",p:140,t:"Uçucu"},{n:"Gül Yağı",p:160,t:"Uçucu"},
+    {n:"Gül Aroması",p:100,t:"Aroma"},{n:"Havuç Yağı",p:100,t:"Soğuk pres"},
+    {n:"Hindistan Cevizi Yağı",p:100,t:"Soğuk pres"},{n:"Isırgan Yağı",p:150,t:"Soğuk pres"},
+    {n:"İyot Damlası %5 30ml",p:150,t:""},{n:"Jojoba Yağı",p:140,t:"Soğuk pres"},
+    {n:"Karabaş Yağı",p:400,t:"Uçucu"},{n:"Karanfil Yağı",p:150,t:"Uçucu"},
+    {n:"Kayısı Aroması",p:100,t:"Aroma"},{n:"Kekik Yağı",p:300,t:"Uçucu"},
+    {n:"Kişniş Tohumu Yağı",p:100,t:"Soğuk pres"},{n:"Lavanta Yağı",p:150,t:"Uçucu"},
+    {n:"Limon Yağı",p:150,t:"Uçucu"},{n:"Melisa Esansı",p:120,t:"Esans"},
+    {n:"Menekşe Esansı",p:120,t:"Esans"},{n:"Mersin Yaprağı Yağı",p:120,t:"Uçucu"},
+    {n:"Nane Yağı",p:500,t:"Uçucu"},{n:"Nar Çekirdeği Yağı",p:150,t:"Soğuk pres"},
+    {n:"Nioli Yağı 20cc",p:150,t:""},{n:"Okaliptus Yağı",p:150,t:"Uçucu"},
+    {n:"Papatya Yağı",p:90,t:"Maserasyon"},{n:"Portakal Yağı",p:140,t:"Uçucu"},
+    {n:"Rezene Yağı",p:150,t:"Uçucu"},{n:"Sandal Ağacı Yağı",p:120,t:"Uçucu"},
+    {n:"Sarımsak Yağı",p:90,t:"Maserasyon"},{n:"Sedir Ağacı Yağı",p:140,t:"Uçucu"},
+    {n:"Siyah Sarımsak Yağı",p:90,t:""},{n:"Susam Yağı",p:90,t:"Soğuk pres"},
+    {n:"Tarçın Aroması",p:100,t:"Aroma"},{n:"Tatlı Badem Yağı",p:100,t:"Soğuk pres"},
+    {n:"Tatlı Elma Aroması",p:120,t:"Aroma"},{n:"Udi Hindi Yağı",p:120,t:""},
+    {n:"Vanilya Aroması",p:120,t:"Aroma"},{n:"Yasemin Esansı",p:120,t:"Esans"},
+    {n:"Ylang Ylang Esansı",p:120,t:"Esans"},{n:"Zambak Esansı",p:120,t:"Esans"}
+  ]},
+  { id:"yag-50", name:"50 ml Bitkisel Yağlar", meta:"12'li koli · 50 ml", products:[
+    {n:"Alabalık Yağı",p:120,t:""},{n:"At Kestanesi Yağı",p:120,t:"Maserasyon"},
+    {n:"Ceviz Yağı",p:100,t:"Soğuk pres"},{n:"Çam Terebentin Esansı",p:140,t:"Esans"},
+    {n:"Çörekotu Yağı",p:180,t:"Soğuk pres"},{n:"Defne Tohumu Yağı",p:150,t:"Soğuk pres"},
+    {n:"Fındık Yağı",p:100,t:"Soğuk pres"},{n:"Gliserin",p:120,t:""},
+    {n:"Hardal Yağı",p:120,t:"Soğuk pres"},{n:"Hint Yağı",p:120,t:"Soğuk pres"},
+    {n:"Kabak Çekirdeği Yağı",p:150,t:"Soğuk pres"},{n:"Kakao Yağı",p:150,t:"Soğuk pres"},
+    {n:"Kantaron Yağı",p:120,t:"Maserasyon"},{n:"Karadut Şurubu",p:140,t:""},
+    {n:"Kayısı Çekirdeği Yağı",p:150,t:"Soğuk pres"},{n:"Kenevir Yağı",p:130,t:"Soğuk pres"},
+    {n:"Keten Yağı",p:180,t:"Soğuk pres"},{n:"Kırmızı Acı Biber Yağı",p:180,t:""},
+    {n:"Kudret Narı Yağı",p:130,t:"Maserasyon"},{n:"Ozonlanmış Kantaron Yağı",p:140,t:"Ozon"},
+    {n:"Ozonlanmış Zeytin Yağı",p:120,t:"Ozon"},{n:"Pelesenk Yağı",p:100,t:""},
+    {n:"Susam Yağı",p:400,t:"Soğuk pres"},{n:"Tatlı Badem Yağı",p:300,t:"Soğuk pres"},
+    {n:"Üzüm Çekirdeği Yağı",p:300,t:"Soğuk pres"},{n:"Zeytin Yağı Sızma",p:250,t:""}
+  ]},
+  { id:"yag-125-250", name:"125–250 ml Bakım Yağları", meta:"12'li koli · 125–250 ml", products:[
+    {n:"Antiselülit Yağı 125ml",p:200,t:""},{n:"Ayak Bakım Spreyi 125ml",p:250,t:""},
+    {n:"Güneş Yağı 125ml",p:150,t:""},{n:"Gül Suyu 125ml",p:100,t:""},
+    {n:"Lavanta Suyu 125ml",p:100,t:""},{n:"Masaj Yağı 125ml",p:200,t:""},
+    {n:"Papatya Suyu 125ml",p:80,t:""},{n:"Sakal Serumu 125ml",p:200,t:""},
+    {n:"Saç Bakım Yağı 125ml",p:300,t:""},{n:"Shea Butter Yağı 165ml",p:300,t:""},
+    {n:"Hindistancevizi Yağı 150gr",p:100,t:"Soğuk pres"},{n:"Aspir Yağı 250ml",p:250,t:"Soğuk pres"},
+    {n:"Çörekotu Yağı 250ml",p:600,t:"Soğuk pres"},{n:"Kabak Çekirdeği Yağı 250ml",p:300,t:"Soğuk pres"},
+    {n:"Kantaron Yağı 250ml",p:300,t:"Soğuk pres"},{n:"Kenevir Yağı 250ml",p:400,t:"Soğuk pres"},
+    {n:"Keten Yağı 250ml",p:300,t:"Soğuk pres"},{n:"Susam Yağı 250ml",p:300,t:"Soğuk pres"},
+    {n:"Tatlı Badem Yağı 250ml",p:500,t:"Soğuk pres"},{n:"Üzüm Çekirdeği Yağı 250ml",p:250,t:"Soğuk pres"}
+  ]},
+  { id:"sular", name:"Bitkisel Aromatik Sular", meta:"12'li koli · 1 LT", products:[
+    {n:"Biberiye Suyu",p:200,t:""},{n:"Çakşır Kökü Suyu",p:200,t:""},
+    {n:"Çakşır Kökü Suyu Cam",p:250,t:"Cam"},{n:"Civan Perçemli Suyu",p:200,t:""},
+    {n:"Enginar Suyu",p:200,t:""},{n:"Enginar Suyu Cam",p:250,t:"Cam"},
+    {n:"Form Suyu",p:250,t:""},{n:"Funda Suyu",p:200,t:""},
+    {n:"Gilaburu Suyu",p:300,t:""},{n:"Hayıt Suyu",p:200,t:""},
+    {n:"Isırgan Suyu",p:200,t:""},{n:"Kal-Kol Suyu",p:250,t:""},
+    {n:"Karabaş Suyu",p:200,t:""},{n:"Karabaş Suyu Cam",p:250,t:"Cam"},
+    {n:"Kekik Suyu Cam",p:200,t:"Cam"},{n:"Kekik Suyu Jelatinli",p:150,t:""},
+    {n:"Kekik Suyu Kutulu",p:160,t:""},{n:"Melisa Suyu",p:200,t:""},
+    {n:"Mersin Yaprağı Suyu",p:200,t:""},{n:"Okaliptus Suyu",p:200,t:""},
+    {n:"Papatya Suyu",p:250,t:""},{n:"Yakıotu Suyu",p:250,t:""}
+  ]},
+  { id:"macunlar", name:"Bitkisel Macunlar", meta:"12–15'li koli", products:[
+    {n:"Acı Çehreli Macun 420gr",p:500,t:""},{n:"Civan Perçemli Macun 420gr",p:300,t:""},
+    {n:"Çocuklar İçin Zencefilli Macun 210gr",p:200,t:"Çocuk"},{n:"Çörekotlu Macun 420gr",p:250,t:""},
+    {n:"Datça Acıbadem Macun 210gr",p:350,t:""},{n:"Enginarlı Zerdeçallı Macun",p:400,t:""},
+    {n:"Ginsengli Macun",p:700,t:"Premium"},{n:"Havlıcanlı Macun",p:400,t:""},
+    {n:"Kereviz Tohumlu Macun",p:350,t:""},{n:"Kids Macun 240gr",p:350,t:"Çocuk"},
+    {n:"Kozalak Macun 240gr",p:250,t:""},{n:"Kudret Narlı Macun 420gr",p:400,t:""},
+    {n:"Mesir Macunu Çubuk 5'li",p:100,t:""},{n:"Mesir Macunu Kavanoz 420gr",p:800,t:""},
+    {n:"Multi Mix Macun 420gr",p:400,t:""},{n:"Nikofix 50'li Macun",p:350,t:""},
+    {n:"Tere Tohumlu Grovit Macun",p:400,t:""},{n:"Yakıotlu Macun",p:250,t:""},
+    {n:"Zencefilli Macun 420gr",p:450,t:""},{n:"Zeytinyağlı Kudret Narı 250gr",p:300,t:""}
+  ]},
+  { id:"ari", name:"Ballar & Arı Ürünleri", meta:"Çeşitli ambalaj", products:[
+    {n:"Arı Polen 100gr",p:300,t:""},{n:"Arı Sütü 10'lu",p:200,t:""},
+    {n:"Arı Sütü Bal Polen 225gr",p:100,t:""},{n:"Sıvı Propolis Ekstratı 20cc",p:200,t:""}
+  ]},
+  { id:"sirkeler", name:"Doğal Sirkeler", meta:"12'li koli · 500 ml", products:[
+    {n:"Katkısız Alıç Sirkesi",p:160,t:""},{n:"Katkısız Ananas Sirkesi",p:180,t:""},
+    {n:"Katkısız Beyaz Sirke 1lt",p:70,t:""},{n:"Katkısız Detox Sirkesi",p:200,t:""},
+    {n:"Katkısız Elma Sirkesi",p:160,t:""},{n:"Katkısız Enginar Sirkesi",p:160,t:""},
+    {n:"Katkısız Hindistan Cevizi Sirkesi",p:200,t:""},{n:"Katkısız Işkın Kökü Sirkesi",p:200,t:""},
+    {n:"Katkısız Limon Maydanoz Sarımsak Sirkesi",p:160,t:""},{n:"Katkısız Nar Sirkesi",p:160,t:""},
+    {n:"Katkısız Üzüm Sirkesi",p:160,t:""},{n:"Soya Sosu 250ml Cam Şişe",p:170,t:""}
+  ]},
+  { id:"pekmez", name:"Pekmez & Şuruplar", meta:"12'li koli · 700–800 gr", products:[
+    {n:"Andız Pekmezi 800gr",p:300,t:""},{n:"Atommax Kudret Narlı Polenli 250gr",p:300,t:""},
+    {n:"Bromelain Şurubu 250ml",p:220,t:""},{n:"Çam Kozalağı Şurubu 500gr",p:200,t:""},
+    {n:"Hurma Pekmezi 800gr",p:280,t:""},{n:"İsveç İksiri 500ml",p:300,t:""},
+    {n:"Karadut Özü 700gr",p:300,t:""},{n:"Karadut Pekmezi 800gr",p:250,t:""},
+    {n:"Keçiboynuzu Özü 700gr",p:280,t:""},{n:"Keçiboynuzu Pekmezi 800gr",p:200,t:""},
+    {n:"Üzüm Pekmezi 800gr",p:200,t:""}
+  ]},
+  { id:"kozmetik", name:"Kozmetik & Kremler", meta:"Çeşitli ambalaj", products:[
+    {n:"Akıllı Krem 90ml",p:170,t:""},{n:"Aloe Vera Jel 300ml",p:100,t:""},
+    {n:"Anti Aging Kremi 100ml",p:200,t:""},{n:"Ardıç Kremi 100ml",p:180,t:""},
+    {n:"At Kestanesi Balsam Jel 500ml",p:300,t:""},{n:"At Kestanesi Kremi 100ml",p:200,t:""},
+    {n:"Aynı Sefa Kremi",p:250,t:""},{n:"Cemihmr Krem 100ml",p:300,t:""},
+    {n:"Cemihmr At Kes. Exst 100ml",p:300,t:""},{n:"Cemiron Demir Takviye 100ml",p:300,t:""},
+    {n:"Cemvik 30gr",p:40,t:""},{n:"Cemilefendi Beyaz Kil",p:40,t:""},
+    {n:"Cemilefendi Yeşil Kil",p:100,t:""},{n:"Çörekotu Kremi 100ml",p:200,t:""},
+    {n:"Doğal Diş Macunu 100ml Misvak",p:0,t:""},{n:"E Vitamin 50ml",p:100,t:""},
+    {n:"Kantaron Kremi 100ml",p:500,t:""},{n:"Kaş Kirpik Bakım Yağı 20ml",p:100,t:""},
+    {n:"Keratin Yağı 50ml",p:100,t:""},{n:"Kuyruk Yağlı Krem 90ml",p:200,t:""},
+    {n:"Magnezyum Yağı 50ml",p:120,t:""},{n:"Masaj Kremi 175ml",p:250,t:""},
+    {n:"Masaj Yağı 1lt",p:200,t:""},{n:"Misvak Toz 85gr",p:100,t:""},
+    {n:"Pro Vitamin B5 50ml",p:100,t:""},{n:"Saf Lanolin Krem 30gr",p:150,t:""}
+  ]},
+  { id:"kil", name:"Doğal Kil Maskeleri", meta:"12'li koli · 400 gr", products:[
+    {n:"Aloe Vera Kil Maskesi",p:60,t:""},{n:"Argan Kil Maskesi",p:60,t:""},
+    {n:"Kayısı Kil Maskesi",p:60,t:""},{n:"Salatalık Kil Maskesi",p:60,t:""},
+    {n:"Yosun Kil Maskesi",p:60,t:""}
+  ]},
+  { id:"sampuan", name:"Bitkisel Şampuanlar", meta:"12'li koli · 400 ml", products:[
+    {n:"Aloevera Şampuanı",p:90,t:""},{n:"Ardıç Katranı Şampuanı",p:90,t:""},
+    {n:"Argan Şampuanı",p:90,t:""},{n:"Ballı Şampuan",p:90,t:""},
+    {n:"Bebek Şampuanı",p:90,t:"Çocuk"},{n:"Çam Tere Şampuanı",p:90,t:""},
+    {n:"Defne Şampuanı",p:90,t:""},{n:"Hamam Şampuanı",p:90,t:""},
+    {n:"Hindistan Cevizi Şampuanı",p:90,t:""},{n:"Isırgan Şampuanı",p:90,t:""},
+    {n:"Keratin Şampuanı",p:90,t:""},{n:"Lavanta Şampuanı",p:90,t:""},
+    {n:"Sarımsak Şampuanı",p:90,t:""},{n:"Zeytinyağı Şampuanı",p:90,t:""}
+  ]},
+  { id:"sabun", name:"Zeytinyağlı Sabunlar", meta:"24'lü koli", products:[
+    {n:"Argan Sabunu",p:90,t:""},{n:"Ardıç Katranı Sabunu",p:90,t:""},
+    {n:"Bebek Sabunu",p:90,t:"Çocuk"},{n:"Bıttım Sabunu",p:90,t:""},
+    {n:"Çay Ağacı Sabunu",p:90,t:""},{n:"Çörekotu Sabunu",p:90,t:""},
+    {n:"Defne Sabunu",p:90,t:""},{n:"Deve Sütü Sabunu",p:90,t:""},
+    {n:"Eşek Sütü Sabunu",p:90,t:""},{n:"Gül Sabunu",p:90,t:""},
+    {n:"Hamam Sabunu",p:90,t:""},{n:"Hindistan Cevizi Sabunu",p:90,t:""},
+    {n:"Isırgan Sabunu",p:90,t:""},{n:"Kayısı Çekirdeği Sabunu",p:90,t:""},
+    {n:"Keçi Sütlü Sabunu",p:90,t:""},{n:"Kefirli Sabunu",p:90,t:""},
+    {n:"Killi Sabunu",p:90,t:""},{n:"Kükürtlü Sabunu",p:90,t:""},
+    {n:"Lavanta Sabunu",p:90,t:""},{n:"Papatya Sabunu",p:90,t:""},
+    {n:"Sarımsaklı Sabunu",p:90,t:""},{n:"Spirulinalı Selülit Sabunu",p:90,t:""},
+    {n:"Zeytinyağlı Sabun",p:90,t:""}
+  ]},
+  { id:"dokme-sabun", name:"Dökme Sabunlar", meta:"Birim: KG", products:[
+    {n:"Dökme Ardıç Katranı Sabunu",p:150,t:"Dökme"},{n:"Dökme Bıttım Sabunu",p:150,t:"Dökme"},
+    {n:"Dökme Defne Sabunu",p:150,t:"Dökme"},{n:"Dökme Kükürtlü Sabun",p:150,t:"Dökme"},
+    {n:"Dökme Zeytin Sabunu Beyaz",p:150,t:"Dökme"},{n:"Dökme Zeytin Sabunu Yeşil",p:150,t:"Dökme"}
+  ]},
+  { id:"cay-20", name:"Poşet Çaylar (20'li)", meta:"12–24'lü koli", products:[
+    {n:"Acı Cehre Çay 20'li",p:80,t:""},{n:"Adaçayı Çay 20'li",p:70,t:""},
+    {n:"Atom Kış Çayı",p:70,t:""},{n:"Atom Nane Limon Kış Çayı",p:70,t:""},
+    {n:"Bebece Çayı 20'li",p:70,t:"Çocuk"},{n:"Biberiye Çay 20'li",p:70,t:""},
+    {n:"Ihlamur Çayı 20'li",p:70,t:""},{n:"Isırgan Çayı 20'li",p:70,t:""},
+    {n:"Kantaron Çayı 20'li",p:70,t:""},{n:"Kayısı Çayı 20'li",p:70,t:""},
+    {n:"Kekik Çayı 20'li",p:70,t:""},{n:"Kış Çayı 200gr",p:70,t:""},
+    {n:"Kış Çayı Kutulu",p:70,t:""},{n:"Kuşburnu Çayı 20'li",p:70,t:""},
+    {n:"Mate Çayı 20'li",p:70,t:""},{n:"Melisa Çayı 20'li",p:70,t:""},
+    {n:"Milk Tea Süt Çayı",p:70,t:""},{n:"Nane Limon Çayı 20'li",p:70,t:""},
+    {n:"Papatya Çayı 20'li",p:70,t:""},{n:"Rezene Çayı 20'li",p:70,t:""},
+    {n:"Sinameki Çayı 20'li",p:70,t:""},{n:"Yeşilçay 20'li",p:70,t:""},
+    {n:"Zencefil Çayı 20'li",p:70,t:""}
+  ]},
+  { id:"cay-60", name:"Karışım Çaylar (60'lı)", meta:"12'li koli", products:[
+    {n:"Acı Çehre - Yeşilçay 60'lı",p:100,t:"Karışım"},{n:"At Kestanesi - Karahalile 60'lı",p:100,t:"Karışım"},
+    {n:"Bebece Çayı 60'lı",p:100,t:"Karışım"},{n:"Civan Perçemli - Hayıt Tohumu 60'lı",p:100,t:"Karışım"},
+    {n:"Enginar - Deve Dikeni 60'lı",p:100,t:"Karışım"},{n:"Ginkgo - Kedi Otu 60'lı",p:100,t:"Karışım"},
+    {n:"Isırgan - Defne 60'lı",p:100,t:"Karışım"},{n:"Karabaş - Alıç Çiçek 60'lı",p:100,t:"Karışım"},
+    {n:"Kiraz Sapı - Mısır Püskülü 60'lı",p:100,t:"Karışım"},{n:"Melisa - Kantaronlu 60'lı",p:100,t:"Karışım"},
+    {n:"Multi Çay 60'lı",p:100,t:"Karışım"},{n:"Okaliptus - Gül Hatmi 60'lı",p:100,t:"Karışım"},
+    {n:"Papatya - Rezene 60'lı",p:100,t:"Karışım"},{n:"Yakıotlu - Kereviz Tohumu 60'lı",p:100,t:"Karışım"},
+    {n:"Zeytin Yapraklı - Tarçın 60'lı",p:100,t:"Karışım"}
+  ]},
+  { id:"paket-bitki", name:"Paket Bitkiler", meta:"30–100 gr ambalaj", products:[
+    {n:"Açlık Otu 50gr",p:25,t:""},{n:"Adaçayı 50gr",p:17,t:""},{n:"Alıç Çiçeği 30gr",p:15,t:""},
+    {n:"Anason Tohumu 75gr",p:15,t:""},{n:"Aslan Pençesi 30gr",p:15,t:""},{n:"At Kuyruğu 30gr",p:15,t:""},
+    {n:"Avokado Yaprağı 30gr",p:15,t:""},{n:"Aynı Sefa Çiçeği 30gr",p:15,t:""},{n:"Ayva Yaprağı 30gr",p:15,t:""},
+    {n:"Ballı Baba 30gr",p:15,t:""},{n:"Biberiye Yaprağı 100gr",p:15,t:""},{n:"Böğürtlen Yaprağı 30gr",p:15,t:""},
+    {n:"Civanperçemi 30gr",p:15,t:""},{n:"Çakşır Kökü 100gr",p:25,t:""},{n:"Çınar Yaprağı 30gr",p:15,t:""},
+    {n:"Çoban Çantası 40gr",p:17,t:""},{n:"Çoban Çökerten 70gr",p:25,t:""},{n:"Çuha Çiçeği 30gr",p:15,t:""},
+    {n:"Defne Yaprağı 30gr",p:15,t:""},{n:"Ebegümeci 50gr",p:15,t:""},{n:"Ekinezya 30gr",p:15,t:""},
+    {n:"Egzotik Çay Tropikal 100gr",p:20,t:""},{n:"Enginar Yaprağı 30gr",p:15,t:""},{n:"Fesleğen 50gr",p:15,t:""},
+    {n:"Filiskin Yarpuz 50gr",p:25,t:""},{n:"Form Çay 100gr",p:17,t:""},{n:"Funda Yaprağı 100gr",p:15,t:""},
+    {n:"Ginkgo Biloba 40gr",p:20,t:""},{n:"Hatmi Çiçeği 30gr",p:15,t:""},{n:"Havlıcan 100gr",p:30,t:""},
+    {n:"Hayıt Tohumu 100gr",p:25,t:""},{n:"Hibiskus 75gr",p:25,t:""},{n:"Ihlamur Çiçek 30gr",p:30,t:""},
+    {n:"Isırgan Yaprağı 30gr",p:17,t:""},{n:"Karabaş Otu 30gr",p:20,t:""},{n:"Kedi Otu 40gr",p:17,t:""},
+    {n:"Kekik 50gr",p:30,t:""},{n:"Kiraz Sapı 40gr",p:17,t:""},{n:"Kuşburnu 100gr",p:17,t:""},
+    {n:"Kurt Pençesi 30gr",p:25,t:""},{n:"Lavanta Çiçeği 50gr",p:23,t:""},{n:"Mate 100gr",p:20,t:""},
+    {n:"Melisa 25gr",p:15,t:""},{n:"Mercan Köşk 40gr",p:15,t:""},{n:"Mersin Yaprağı 40gr",p:15,t:""},
+    {n:"Meyan Kök 100gr",p:20,t:""},{n:"Mısır Püskülü 40gr",p:20,t:""},{n:"Mürver Çiçeği 30gr",p:17,t:""},
+    {n:"Okaliptus Yaprağı 35gr",p:17,t:""},{n:"Orman Meyveleri 100gr",p:25,t:""},{n:"Papatya 50gr",p:35,t:""},
+    {n:"Pelin Otu 50gr",p:15,t:""},{n:"Rezene Tohumu 100gr",p:40,t:""},{n:"Reyhan 40gr",p:20,t:""},
+    {n:"Sarı Kantaron 50gr",p:35,t:""},{n:"Sarı Solmaz 30gr",p:17,t:""},{n:"Sinameki Yaprağı 60gr",p:17,t:""},
+    {n:"Şahdere 40gr",p:15,t:""},{n:"Şerbetçi Otu 30gr",p:15,t:""},{n:"Tarhun Otu 40gr",p:15,t:""},
+    {n:"Yakı Otu 40gr",p:35,t:""},{n:"Yasemin Çiçeği 30gr",p:25,t:""},{n:"Yeşilçay 80gr",p:15,t:""},
+    {n:"Yulaf Samanı 35gr",p:20,t:""},{n:"Zencefil 100gr",p:23,t:""},{n:"Zerdeçal 100gr",p:20,t:""},
+    {n:"Zeytin Yaprağı 50gr",p:15,t:""}
+  ]},
+  { id:"dokme-yag", name:"Dökme Yağlar — Cemilefendi (1 LT)", meta:"Birim: 1 LT", products:[
+    {n:"Acı Badem Yağı 1lt",p:1500,t:"Dökme"},{n:"Acı Biber Yağı 1lt",p:600,t:"Dökme"},
+    {n:"Adaçayı Yağı 1lt",p:2500,t:"Dökme"},{n:"Aloe Vera Yağı 1lt",p:1200,t:"Dökme"},
+    {n:"Anason Yağı 1lt",p:3500,t:"Dökme"},{n:"Ardıç Yağı 1lt",p:1500,t:"Dökme"},
+    {n:"Argan Yağı 1lt",p:1000,t:"Dökme"},{n:"Aspir Yağı 1lt",p:2500,t:"Dökme"},
+    {n:"At Kestanesi Yağı 1lt",p:2000,t:"Dökme"},{n:"Avokado Yağı 1lt",p:2500,t:"Dökme"},
+    {n:"Aynı Sefa Yağı 1lt",p:4000,t:"Dökme"},{n:"Babchi Yağı 1lt",p:2500,t:"Dökme"},
+    {n:"Baobab Yağı 1lt",p:3000,t:"Dökme"},{n:"Bergamut Yağı 1lt",p:500,t:"Dökme"},
+    {n:"Biberiye Yağı 1lt",p:1700,t:"Dökme"},{n:"Buğday Yağı 1lt",p:700,t:"Dökme"},
+    {n:"Ceviz Yağı 1lt",p:1000,t:"Dökme"},{n:"Çakşır Yağı 1lt",p:1500,t:"Dökme"},
+    {n:"Çam Kozalağı Yağı 1lt",p:1600,t:"Dökme"},{n:"Çam Terebentin Yağı 1lt",p:600,t:"Dökme"},
+    {n:"Çay Ağacı Yağı 1lt",p:3000,t:"Dökme"},{n:"Çay Tohumu Yağı 1lt",p:4500,t:"Dökme"},
+    {n:"Çörekotu Yağı 1lt",p:4000,t:"Dökme"},{n:"Çuha Çiçeği Yağı 1lt",p:700,t:"Dökme"},
+    {n:"Defne Yaprağı Yağı 1lt",p:2500,t:"Dökme"},{n:"Defnegar Yağı 1lt",p:3000,t:"Dökme"},
+    {n:"Dereotu Yağı 1lt",p:1000,t:"Dökme"},{n:"Devedikeni Yağı 1lt",p:2000,t:"Dökme"},
+    {n:"Fesleğen Yağı 1lt",p:4000,t:"Dökme"},{n:"Fındık Yağı 1lt",p:2500,t:"Dökme"},
+    {n:"Fıstık Yağı 1lt",p:2500,t:"Dökme"},{n:"Gliserin Yağı 1lt",p:900,t:"Dökme"},
+    {n:"Goji Berry Yağı 1lt",p:1000,t:"Dökme"},{n:"Greyfurt Kabuğu Yağı 1lt",p:700,t:"Dökme"},
+    {n:"Hardal Yağı 1lt",p:2500,t:"Dökme"},{n:"Haşhaş Yağı 1lt",p:5000,t:"Dökme"},
+    {n:"Havuç Yağı 1lt",p:1000,t:"Dökme"},{n:"Hindistan Cevizi Yağı 1lt",p:1800,t:"Dökme"},
+    {n:"Hint Yağı 1lt",p:400,t:"Dökme"},{n:"Hodan Yağı 1lt",p:2000,t:"Dökme"},
+    {n:"Hurma Çekirdeği Yağı 1lt",p:2500,t:"Dökme"},{n:"Isırgan Yağı 1lt",p:800,t:"Dökme"},
+    {n:"İncir Çekirdeği Yağı 1lt",p:2800,t:"Dökme"},{n:"Jojoba Yağı 1lt",p:800,t:"Dökme"},
+    {n:"Kabak Çekirdeği Yağı 1lt",p:600,t:"Dökme"},{n:"Kafur Yağı 1lt",p:3500,t:"Dökme"},
+    {n:"Kakao Yağı Katı 1kg",p:800,t:"Dökme"},{n:"Kakule Yağı 1lt",p:500,t:"Dökme"},
+    {n:"Kantaron Yağı 1lt",p:900,t:"Dökme"},{n:"Karabaş Yağı 1lt Maserasyon",p:700,t:"Dökme"},
+    {n:"Karabaş Yağı 1lt Uçucu",p:2500,t:"Dökme"},{n:"Karabiber Yağı 1lt Maserasyon",p:800,t:"Dökme"},
+    {n:"Karabiber Yağı 1lt Uçucu",p:1000,t:"Dökme"},{n:"Karanfil Yağı 1lt",p:2000,t:"Dökme"},
+    {n:"Karvakrol Yağı 1lt",p:750,t:"Dökme"},{n:"Kayısı Çekirdeği Yağı 1lt",p:1500,t:"Dökme"},
+    {n:"Kekik Yağı 1lt",p:4000,t:"Dökme"},{n:"Keklik Üzümü Yağı 1lt",p:1000,t:"Dökme"},
+    {n:"Kenevir Yağı 1lt",p:600,t:"Dökme"},{n:"Kereviz Yağı 1lt",p:4000,t:"Dökme"},
+    {n:"Keten Yağı 1lt",p:400,t:"Dökme"},{n:"Kimyon Yağı 1lt",p:2000,t:"Dökme"},
+    {n:"Kişniş Yağı 1lt",p:1500,t:"Dökme"},{n:"Kuşburnu Yağı 1lt",p:3000,t:"Dökme"},
+    {n:"Lahana Yağı 1lt",p:2000,t:"Dökme"},{n:"Lavanta Yağı 1lt",p:700,t:"Dökme"},
+    {n:"Limon Yağı 1lt",p:1000,t:"Dökme"},{n:"Macadamia Yağı 1lt",p:2500,t:"Dökme"},
+    {n:"Mandalina Kabuğu Yağı 1lt",p:2800,t:"Dökme"},{n:"Mango Yağı 1lt",p:1100,t:"Dökme"},
+    {n:"Maracuja Yağı 1lt",p:600,t:"Dökme"},{n:"Marula Yağı 1lt",p:3500,t:"Dökme"},
+    {n:"Maydanoz Yağı 1lt",p:500,t:"Dökme"},{n:"Meadowfoam Yağı 1lt",p:2500,t:"Dökme"},
+    {n:"Melisa Yağı 1lt Maserasyon",p:500,t:"Dökme"},{n:"Melisa Yağı 1lt Uçucu",p:2500,t:"Dökme"},
+    {n:"Menekşe Yağı 1lt",p:2000,t:"Dökme"},{n:"Meneviş Yağı 1lt",p:750,t:"Dökme"},
+    {n:"Mersin Yağı 1lt",p:4000,t:"Dökme"},{n:"Moringa Yağı 1lt",p:2000,t:"Dökme"},
+    {n:"Nane Yağı 1lt",p:4000,t:"Dökme"},{n:"Nar Yağı 1lt",p:1000,t:"Dökme"},
+    {n:"Neem Yağı 1lt",p:600,t:"Dökme"},{n:"Neroli Yağı 1lt",p:7000,t:"Dökme"},
+    {n:"Nergiz Yağı 1lt",p:400,t:"Dökme"},{n:"Nia Ouli Yağı 1lt",p:1000,t:"Dökme"},
+    {n:"Okaliptus Yağı 1lt",p:2000,t:"Dökme"},{n:"Organik Aspir Yağı 1lt",p:1100,t:"Dökme"},
+    {n:"Organik Çörekotu Yağı 1lt",p:1100,t:"Dökme"},{n:"Organik Hindistan Cevizi Yağı 1lt",p:1500,t:"Dökme"},
+    {n:"Organik Kantaron Yağı 1lt",p:3500,t:"Dökme"},{n:"Organik Karanfil Yağı 1lt",p:2500,t:"Dökme"},
+    {n:"Organik Susam Yağı 1lt",p:600,t:"Dökme"},{n:"Ozon Yağı 1lt",p:600,t:"Dökme"},
+    {n:"Ozon Kantaron Yağı 1lt",p:5000,t:"Dökme"},{n:"Paçuli Yağı 1lt",p:4000,t:"Dökme"},
+    {n:"Palmarosa Yağı 1lt",p:700,t:"Dökme"},{n:"Pamuk Yağı 1lt",p:130,t:"Dökme"},
+    {n:"Papatya Yağı 1lt Maserasyon",p:1500,t:"Dökme"},{n:"Papatya Yağı 1lt Uçucu",p:4500,t:"Dökme"},
+    {n:"Pelesenk Yağı 1lt",p:4000,t:"Dökme"},{n:"Pelinotu Yağı 1lt",p:1100,t:"Dökme"},
+    {n:"Pirinç Kepeği Yağı 1lt",p:800,t:"Dökme"},{n:"Portakal Yağı 1lt",p:2200,t:"Dökme"},
+    {n:"Rezene Yağı 1lt",p:1000,t:"Dökme"},{n:"Sarımsak Yağı 1lt",p:2500,t:"Dökme"},
+    {n:"Sardunya Yağı 1lt Sabit",p:2000,t:"Dökme"},{n:"Sardunya Yağı 1lt Uçucu",p:4000,t:"Dökme"},
+    {n:"Sedir Yağı 1lt",p:1500,t:"Dökme"},{n:"Shea Yağı 1lt",p:800,t:"Dökme"},
+    {n:"Sığla Yağı 1lt",p:3000,t:"Dökme"},{n:"Sitronella Yağı 1lt",p:800,t:"Dökme"},
+    {n:"Susam Yağı 1lt",p:700,t:"Dökme"},{n:"Tamanu Yağı 1lt",p:2500,t:"Dökme"},
+    {n:"Tarçın Yağı 1lt",p:3000,t:"Dökme"},{n:"Tatlı Badem Yağı 1lt",p:1000,t:"Dökme"},
+    {n:"Tere Tohumu Yağı 1lt",p:4000,t:"Dökme"},{n:"Udi Hindi Yağı 1lt",p:2500,t:"Dökme"},
+    {n:"Üzerlik Yağı 1lt",p:400,t:"Dökme"},{n:"Üzüm Çekirdeği Yağı 1lt",p:1500,t:"Dökme"},
+    {n:"Vanilya Yağı 1lt",p:4000,t:"Dökme"},{n:"Vişne Çekirdeği Yağı 1lt",p:800,t:"Dökme"},
+    {n:"Yaban İğdesi Yağı 1lt",p:800,t:"Dökme"},{n:"Yasemin Yağı 1lt",p:900,t:"Dökme"},
+    {n:"Yulaf Kepeği Yağı 1lt",p:700,t:"Dökme"},{n:"Ylang Ylang Esansı 1lt",p:800,t:"Dökme"},
+    {n:"Zencefil Yağı 1lt",p:1000,t:"Dökme"},{n:"Zerdeçal Yağı 1lt Maserasyon",p:300,t:"Dökme"},
+    {n:"Zerdeçal Yağı 1lt Uçucu",p:1500,t:"Dökme"},{n:"Zeytin Yağı 1lt",p:500,t:"Dökme"}
+  ]},
+  { id:"orika-20", name:"Orika 20 ml Yağlar", meta:"12'li koli · 20 ml", products:[
+    {n:"Orika Acı Badem Yağı",p:80,t:"Orika"},{n:"Orika Adaçayı Yağı",p:80,t:"Orika"},
+    {n:"Orika Alabalık Yağı",p:80,t:"Orika"},{n:"Orika Aloevera Yağı",p:80,t:"Orika"},
+    {n:"Orika Anason Yağı",p:80,t:"Orika"},{n:"Orika Ardıç Yağı",p:80,t:"Orika"},
+    {n:"Orika Argan Yağı",p:80,t:"Orika"},{n:"Orika Aspir Yağı",p:80,t:"Orika"},
+    {n:"Orika At Kestanesi Yağı",p:80,t:"Orika"},{n:"Orika Avokado Yağı",p:80,t:"Orika"},
+    {n:"Orika Aynı Sefa Yağı",p:80,t:"Orika"},{n:"Orika Baobab Yağı",p:80,t:"Orika"},
+    {n:"Orika Bergamut Yağı",p:80,t:"Orika"},{n:"Orika Biberiye Yağı",p:80,t:"Orika"},
+    {n:"Orika Buğday Yağı",p:80,t:"Orika"},{n:"Orika Ceviz Yağı",p:80,t:"Orika"},
+    {n:"Orika Çam Yağı",p:80,t:"Orika"},{n:"Orika Çam Terebentin Yağı",p:80,t:"Orika"},
+    {n:"Orika Çay Ağacı Yağı",p:80,t:"Orika"},{n:"Orika Çemen Yağı",p:80,t:"Orika"},
+    {n:"Orika Çilek Yağı",p:80,t:"Orika"},{n:"Orika Çin Yağı",p:80,t:"Orika"},
+    {n:"Orika Çörekotu Yağı",p:80,t:"Orika"},{n:"Orika Çörekotu Yağı 250ml",p:250,t:"Orika"},
+    {n:"Orika Defne Yağı",p:80,t:"Orika"},{n:"Orika Defne Tohumu Yağı",p:80,t:"Orika"},
+    {n:"Orika Elma Yağı",p:80,t:"Orika"},{n:"Orika Fesleğen Yağı",p:80,t:"Orika"},
+    {n:"Orika Fındık Yağı",p:80,t:"Orika"},{n:"Orika Gliserin Yağı",p:80,t:"Orika"},
+    {n:"Orika Gül Yağı",p:80,t:"Orika"},{n:"Orika Havuç Yağı",p:80,t:"Orika"},
+    {n:"Orika Hindistan Cevizi Yağı",p:80,t:"Orika"},{n:"Orika Hint Yağı",p:80,t:"Orika"},
+    {n:"Orika Hodan Yağı",p:80,t:"Orika"},{n:"Orika Isırgan Yağı",p:80,t:"Orika"},
+    {n:"Orika İncir Çekirdeği Yağı",p:80,t:"Orika"},{n:"Orika Jojoba Yağı",p:80,t:"Orika"},
+    {n:"Orika Kabak Çekirdeği Yağı",p:80,t:"Orika"},{n:"Orika Kakao Yağı",p:80,t:"Orika"},
+    {n:"Orika Kantaron Yağı",p:80,t:"Orika"},{n:"Orika Karabaş Yağı",p:80,t:"Orika"},
+    {n:"Orika Karabiber Yağı",p:80,t:"Orika"},{n:"Orika Karanfil Yağı",p:80,t:"Orika"},
+    {n:"Orika Kayısı Yağı",p:80,t:"Orika"},{n:"Orika Kekik Yağı",p:80,t:"Orika"},
+    {n:"Orika Kenevir Tohumu Yağı",p:80,t:"Orika"},{n:"Orika Keten Yağı",p:80,t:"Orika"},
+    {n:"Orika Kırmızı Acı Biber Yağı",p:80,t:"Orika"},{n:"Orika Kuşburnu Yağı",p:80,t:"Orika"},
+    {n:"Orika Lavanta Yağı",p:80,t:"Orika"},{n:"Orika Limon Yağı",p:80,t:"Orika"},
+    {n:"Orika Mavi Anemon Yağı",p:80,t:"Orika"},{n:"Orika Melisa Yağı",p:80,t:"Orika"},
+    {n:"Orika Menekşe Yağı",p:80,t:"Orika"},{n:"Orika Nane Yağı",p:80,t:"Orika"},
+    {n:"Orika Nar Çekirdeği Yağı",p:80,t:"Orika"},{n:"Orika Okaliptus Yağı",p:80,t:"Orika"},
+    {n:"Orika Paçuli Yağı",p:80,t:"Orika"},{n:"Orika Papatya Yağı",p:80,t:"Orika"},
+    {n:"Orika Pelesenk Yağı",p:80,t:"Orika"},{n:"Orika Pirinç Kepeği Yağı",p:80,t:"Orika"},
+    {n:"Orika Portakal Yağı",p:80,t:"Orika"},{n:"Orika Sandal Ağacı Yağı",p:80,t:"Orika"},
+    {n:"Orika Sarımsak Yağı",p:80,t:"Orika"},{n:"Orika Sedir Ağacı Yağı",p:80,t:"Orika"},
+    {n:"Orika Sığla Yağı",p:80,t:"Orika"},{n:"Orika Susam Yağı",p:80,t:"Orika"},
+    {n:"Orika Tarçın Yağı",p:80,t:"Orika"},{n:"Orika Tatlı Badem Yağı",p:80,t:"Orika"},
+    {n:"Orika Udi Hindi Yağı",p:80,t:"Orika"},{n:"Orika Üzüm Çekirdeği Yağı",p:80,t:"Orika"},
+    {n:"Orika Vanilya Yağı",p:80,t:"Orika"},{n:"Orika Yasemin Yağı",p:80,t:"Orika"},
+    {n:"Orika Ylang Ylang Yağı",p:80,t:"Orika"},{n:"Orika Yosun Yağı",p:80,t:"Orika"},
+    {n:"Orika Zambak Yağı",p:80,t:"Orika"},{n:"Orika Zencefil Yağı",p:80,t:"Orika"}
+  ]},
+  { id:"orika-dokme", name:"Orika Dökme Yağlar (1 LT)", meta:"Birim: 1 LT", products:[
+    {n:"Orika Acı Badem 1lt",p:300,t:"Orika"},{n:"Orika Acı Biber 1lt",p:300,t:"Orika"},
+    {n:"Orika Adaçayı 1lt",p:500,t:"Orika"},{n:"Orika Alabalık 1lt",p:300,t:"Orika"},
+    {n:"Orika Aloe Vera 1lt",p:300,t:"Orika"},{n:"Orika Ardıç 1lt",p:500,t:"Orika"},
+    {n:"Orika Argan 1lt",p:300,t:"Orika"},{n:"Orika Aspir 1lt",p:300,t:"Orika"},
+    {n:"Orika At Kestanesi 1lt",p:300,t:"Orika"},{n:"Orika Avokado 1lt",p:300,t:"Orika"},
+    {n:"Orika Aynı Sefa 1lt",p:300,t:"Orika"},{n:"Orika Baobab 1lt",p:300,t:"Orika"},
+    {n:"Orika Bergamot 1lt",p:300,t:"Orika"},{n:"Orika Biberiye 1lt",p:500,t:"Orika"},
+    {n:"Orika Borag Hodan 1lt",p:300,t:"Orika"},{n:"Orika Buğday 1lt",p:300,t:"Orika"},
+    {n:"Orika Ceviz 1lt",p:300,t:"Orika"},{n:"Orika Çam Terebentin 1lt",p:300,t:"Orika"},
+    {n:"Orika Çay Ağacı 1lt",p:500,t:"Orika"},{n:"Orika Çemen 1lt",p:300,t:"Orika"},
+    {n:"Orika Çin Yağı 1lt",p:500,t:"Orika"},{n:"Orika Çörekotu 1lt",p:500,t:"Orika"},
+    {n:"Orika Defne Tohumu 1lt",p:300,t:"Orika"},{n:"Orika Defne Uçucu 1lt",p:500,t:"Orika"},
+    {n:"Orika Elma 1lt",p:300,t:"Orika"},{n:"Orika Fesleğen 1lt",p:300,t:"Orika"},
+    {n:"Orika Fındık 1lt",p:300,t:"Orika"},{n:"Orika Gliserin 1lt",p:300,t:"Orika"},
+    {n:"Orika Gül 1lt",p:500,t:"Orika"},{n:"Orika Havuç 1lt",p:300,t:"Orika"},
+    {n:"Orika Hindistan Cevizi 1lt",p:300,t:"Orika"},{n:"Orika Hint 1lt",p:300,t:"Orika"},
+    {n:"Orika Isırgan Tohumu 1lt",p:300,t:"Orika"},{n:"Orika İncir Çekirdeği 1lt",p:500,t:"Orika"},
+    {n:"Orika Jojoba 1lt",p:300,t:"Orika"},{n:"Orika Kabak Çekirdeği 1lt",p:400,t:"Orika"},
+    {n:"Orika Kakao 1lt",p:300,t:"Orika"},{n:"Orika Kantaron 1lt",p:300,t:"Orika"},
+    {n:"Orika Karabaş 1lt",p:600,t:"Orika"},{n:"Orika Karabiber 1lt",p:300,t:"Orika"},
+    {n:"Orika Karanfil 1lt",p:300,t:"Orika"},{n:"Orika Kayısı 1lt",p:300,t:"Orika"},
+    {n:"Orika Kekik 1lt",p:300,t:"Orika"},{n:"Orika Keten 1lt",p:500,t:"Orika"},
+    {n:"Orika Kuşburnu 1lt",p:500,t:"Orika"},{n:"Orika Lavanta 1lt",p:500,t:"Orika"},
+    {n:"Orika Limon 1lt",p:300,t:"Orika"},{n:"Orika Mavi Anemon 1lt",p:500,t:"Orika"},
+    {n:"Orika Melisa 1lt",p:300,t:"Orika"},{n:"Orika Menekşe 1lt",p:300,t:"Orika"},
+    {n:"Orika Nane 1lt",p:500,t:"Orika"},{n:"Orika Nar Çekirdeği 1lt",p:300,t:"Orika"},
+    {n:"Orika Okaliptus 1lt",p:300,t:"Orika"},{n:"Orika Paçuli 1lt",p:300,t:"Orika"},
+    {n:"Orika Papatya 1lt",p:500,t:"Orika"},{n:"Orika Pelesenk 1lt",p:300,t:"Orika"},
+    {n:"Orika Pirinç Kepeği 1lt",p:300,t:"Orika"},{n:"Orika Portakal 1lt",p:300,t:"Orika"},
+    {n:"Orika Sandal Ağacı 1lt",p:500,t:"Orika"},{n:"Orika Sarımsak 1lt",p:300,t:"Orika"},
+    {n:"Orika Sedir Ağacı 1lt",p:500,t:"Orika"},{n:"Orika Sığla 1lt",p:500,t:"Orika"},
+    {n:"Orika Susam 1lt",p:300,t:"Orika"},{n:"Orika Tarçın 1lt",p:500,t:"Orika"},
+    {n:"Orika Tatlı Badem 1lt",p:300,t:"Orika"},{n:"Orika Udi Hindi 1lt",p:500,t:"Orika"},
+    {n:"Orika Üzüm Çekirdeği 1lt",p:500,t:"Orika"},{n:"Orika Vanilya 1lt",p:500,t:"Orika"},
+    {n:"Orika Yasemin 1lt",p:500,t:"Orika"},{n:"Orika Ylang Ylang 1lt",p:500,t:"Orika"},
+    {n:"Orika Yosun 1lt",p:500,t:"Orika"},{n:"Orika Zambak 1lt",p:300,t:"Orika"},
+    {n:"Orika Zencefil 1lt",p:500,t:"Orika"}
+  ]},
+  { id:"esans", name:"Buhurdanlık Esansları", meta:"20'li koli · 10 cc", products:[
+    {n:"Afrodizyak Esans",p:100,t:"Esans"},{n:"Aloe Vera Esans",p:100,t:"Esans"},
+    {n:"Amber Esans",p:100,t:"Esans"},{n:"Bahar Esintisi",p:100,t:"Esans"},
+    {n:"Bebek Kokusu Esans",p:100,t:"Esans"},{n:"Beyaz Gül Esans",p:100,t:"Esans"},
+    {n:"Çam Esans",p:100,t:"Esans"},{n:"Çikolata Esans",p:100,t:"Esans"},
+    {n:"Çilek Esans",p:100,t:"Esans"},{n:"Hacer-ül Esved Esans",p:100,t:"Esans"},
+    {n:"Hamam Esans",p:100,t:"Esans"},{n:"Hanımeli Esans",p:100,t:"Esans"},
+    {n:"İstanbul Kokusu Esans",p:100,t:"Esans"},{n:"İzmir Kokusu Esans",p:100,t:"Esans"},
+    {n:"Japon Kirazı Esans",p:100,t:"Esans"},{n:"Kabe Kokusu Esans",p:100,t:"Esans"},
+    {n:"Kahve Esans",p:100,t:"Esans"},{n:"Kakao Esans",p:100,t:"Esans"},
+    {n:"Kar Çiçeği Esans",p:100,t:"Esans"},{n:"Kavun Esans",p:100,t:"Esans"},
+    {n:"Kırmızı Gül Esans",p:100,t:"Esans"},{n:"Kudüs Esans",p:100,t:"Esans"},
+    {n:"Lavanta Esans",p:100,t:"Esans"},{n:"Leylak Esans",p:100,t:"Esans"},
+    {n:"Limon Esans",p:100,t:"Esans"},{n:"Lilyum Esans",p:100,t:"Esans"},
+    {n:"Lotus Esans",p:100,t:"Esans"},{n:"Makam-ı İbrahim Esans",p:100,t:"Esans"},
+    {n:"Mandalin Esans",p:100,t:"Esans"},{n:"Mango Esans",p:100,t:"Esans"},
+    {n:"Manolya Esans",p:100,t:"Esans"},{n:"Mavi Anemon Esans",p:100,t:"Esans"},
+    {n:"Menekşe Esans",p:100,t:"Esans"},{n:"Musk Esans",p:100,t:"Esans"},
+    {n:"Nane Esans",p:100,t:"Esans"},{n:"Nergis Esans",p:100,t:"Esans"},
+    {n:"Okyanus Esans",p:100,t:"Esans"},{n:"Paçuli Esans",p:100,t:"Esans"},
+    {n:"Ravza Medine Esans",p:100,t:"Esans"},{n:"Sadrazam Esans",p:100,t:"Esans"},
+    {n:"Sakura Esans",p:100,t:"Esans"},{n:"Sandal Esans",p:100,t:"Esans"},
+    {n:"Tropikal Esans",p:100,t:"Esans"},{n:"Tutti Frutti Esans",p:100,t:"Esans"},
+    {n:"Tütün Esans",p:100,t:"Esans"},{n:"Vanilya Esans",p:100,t:"Esans"},
+    {n:"Yasemin Esans",p:100,t:"Esans"},{n:"Ylang Ylang Esans",p:100,t:"Esans"},
+    {n:"Zambak Esans",p:100,t:"Esans"},{n:"Zübeyde Hanım Gülü Esans",p:100,t:"Esans"}
+  ]},
+  { id:"gida-boya", name:"Sıvı Gıda Boyaları", meta:"36'lı koli · 50 ml", products:[
+    {n:"Gıda Boyası Beyaz",p:30,t:""},{n:"Gıda Boyası Kahverengi",p:30,t:""},
+    {n:"Gıda Boyası Kırmızı",p:30,t:""},{n:"Gıda Boyası Mavi",p:30,t:""},
+    {n:"Gıda Boyası Pembe",p:30,t:""},{n:"Gıda Boyası Sarı",p:30,t:""},
+    {n:"Gıda Boyası Siyah",p:30,t:""},{n:"Gıda Boyası Turuncu",p:30,t:""},
+    {n:"Gıda Boyası Yeşil",p:30,t:""}
+  ]},
+  { id:"toz", name:"Toz Ürünler & Tahıllar", meta:"Çeşitli ambalaj", products:[
+    {n:"Buğday Ruşeym 350gr",p:130,t:""},{n:"Çörek Otu Toz 200gr",p:80,t:""},
+    {n:"Damla Sakızı Kartela",p:40,t:""},{n:"Deve Dikeni Toz 200gr",p:100,t:""},
+    {n:"Form Toz 200gr",p:80,t:""},{n:"Harnup Toz 200gr",p:80,t:""},
+    {n:"İngiliz Karbonatı 200gr",p:50,t:""},{n:"İngiliz Tuzu 200gr",p:50,t:""},
+    {n:"Keten Tohumu Toz 200gr",p:100,t:""},{n:"Topuk Taşı İpli",p:20,t:""},
+    {n:"Üzüm Çekirdeği Toz 200gr",p:50,t:""},{n:"Yulaf Ezmesi 350gr",p:40,t:""},
+    {n:"Yulaf Kepeği 350gr",p:40,t:""}
+  ]},
+  { id:"bayilik", name:"Bayilik Ürünleri", meta:"Çeşitli ambalaj", products:[
+    {n:"Adalı Domates Salçası 20kg",p:9500,t:"Bayilik"},{n:"Adalı Tatlı Biber Salçası 20kg",p:9500,t:"Bayilik"},
+    {n:"Adalı Acı Biber Salçası 20kg",p:9500,t:"Bayilik"},{n:"Arap Kızı Kremi",p:100,t:"Bayilik"},
+    {n:"Buhurdanlık",p:65,t:"Bayilik"},{n:"Çam Fıstığı Küner",p:2500,t:"Bayilik"},
+    {n:"Çam Fıstığı İthal",p:2600,t:"Bayilik"},{n:"Damla Sakızı Dökme",p:16500,t:"Bayilik"},
+    {n:"Eritme Kurşun",p:30,t:"Bayilik"},{n:"Fişek Çemen Baharatı 20'li",p:22,t:"Bayilik"},
+    {n:"Fişek Köfte Baharatı 20'li",p:22,t:"Bayilik"},{n:"Fişek Mangal Baharatı 20'li",p:22,t:"Bayilik"},
+    {n:"Fişek Tavuk Baharatı 20'li",p:22,t:"Bayilik"},{n:"Fişek Acuka Zahter 24'lü",p:22,t:"Bayilik"},
+    {n:"Fiske 30cc Sabitleştirici",p:25,t:"Bayilik"},{n:"Galeta Unu",p:35,t:"Bayilik"},
+    {n:"Göktaşı Tane",p:380,t:"Bayilik"},{n:"HE Hint Kınası Kahve",p:95,t:"Bayilik"},
+    {n:"HE Hint Kınası Kestane",p:65,t:"Bayilik"},{n:"HE Hint Kınası Kızıl",p:50,t:"Bayilik"},
+    {n:"HE Hint Kınası Sarı",p:100,t:"Bayilik"},{n:"HE Hint Kınası Siyah",p:12,t:"Bayilik"},
+    {n:"Kafirun Paket",p:75,t:"Bayilik"},{n:"Katı Parafin",p:110,t:"Bayilik"},
+    {n:"Kefir Mayası 20cc",p:65,t:"Bayilik"},{n:"Lohusa Tarçın Şurubu 700gr",p:17,t:"Bayilik"},
+    {n:"Misvak Vakumlu",p:35,t:"Bayilik"},{n:"Peynir Mayası 50cc",p:35,t:"Bayilik"},
+    {n:"Pirinç Unu",p:35,t:"Bayilik"},{n:"Pudra Şekeri",p:32,t:"Bayilik"},
+    {n:"Rüşur Taşı",p:70,t:"Bayilik"},{n:"Saf Arı Sütü 1kg",p:16500,t:"Bayilik"},
+    {n:"Salti Kaya Tuzu Tane",p:16,t:"Bayilik"},{n:"Salti Kaya Tuzu Toz",p:16,t:"Bayilik"},
+    {n:"Sığla Yağı 30gr",p:110,t:"Bayilik"},{n:"Sığla Yağı 1kg",p:3500,t:"Bayilik"},
+    {n:"Sıvı Reşo",p:95,t:"Bayilik"},{n:"Sirke Ruhu 140ml",p:9,t:"Bayilik"},
+    {n:"Sirke Ruhu 1lt",p:9,t:"Bayilik"},{n:"Tala Karınca Yağı",p:9,t:"Bayilik"},
+    {n:"Tütsü Tabut",p:75,t:"Bayilik"},{n:"Tütsü Tavası",p:100,t:"Bayilik"},
+    {n:"Tütsü Paket",p:12,t:"Bayilik"},{n:"Üzerlik Süsü",p:40,t:"Bayilik"},
+    {n:"Valensey Karınca Yağı 20cc",p:65,t:"Bayilik"},{n:"Valensey Yılan Yağı 20cc",p:65,t:"Bayilik"},
+    {n:"Vazelin 800gr",p:230,t:"Bayilik"},{n:"Vazelin Beyaz 12'li",p:13,t:"Bayilik"},
+    {n:"Vazelin Pembe 12'li",p:13,t:"Bayilik"},{n:"Yaban Mersini Murt",p:400,t:"Bayilik"},
+    {n:"Zırnık Hamam Otu Tozu",p:32,t:"Bayilik"}
+  ]},
+  { id:"dokme-bitki", name:"Dökme Bitkiler (KG)", meta:"Birim: KG", products:[
+    {n:"Açlık Otu",p:75,t:"Dökme"},{n:"Adaçayı Ege Demet",p:145,t:"Dökme"},
+    {n:"Adaçayı Sıyırma",p:130,t:"Dökme"},{n:"Adaçayı Toros Demet",p:190,t:"Dökme"},
+    {n:"Alıç Çiçeği",p:360,t:"Dökme"},{n:"Altın Otu",p:390,t:"Dökme"},
+    {n:"Anason",p:140,t:"Dökme"},{n:"Andız Kökü",p:30,t:"Dökme"},
+    {n:"Andız Otu",p:100,t:"Dökme"},{n:"Ardıç Katranı 1lt",p:880,t:"Dökme"},
+    {n:"Ardıç Katranı 100cc",p:80,t:"Dökme"},{n:"Aslan Pençesi",p:235,t:"Dökme"},
+    {n:"At Kestanesi",p:185,t:"Dökme"},{n:"At Kuyruğu",p:165,t:"Dökme"},
+    {n:"Aynı Sefa Çiçeği",p:185,t:"Dökme"},{n:"Ayrık Otu",p:25,t:"Dökme"},
+    {n:"Ballı Baba",p:75,t:"Dökme"},{n:"Barut Ağacı Kabuğu",p:600,t:"Dökme"},
+    {n:"Biberiye",p:65,t:"Dökme"},{n:"Böğürtlen Kökü",p:525,t:"Dökme"},
+    {n:"Böğürtlen Yaprağı",p:80,t:"Dökme"},{n:"Ceviz Kabuğu",p:80,t:"Dökme"},
+    {n:"Ceviz Yaprağı",p:50,t:"Dökme"},{n:"Civan Perçemi",p:150,t:"Dökme"},
+    {n:"Çakşır Kökü",p:150,t:"Dökme"},{n:"Çakşır Kökü Tozu",p:165,t:"Dökme"},
+    {n:"Çiçek Unu",p:120,t:"Dökme"},{n:"Çınar Yaprağı",p:90,t:"Dökme"},
+    {n:"Çoban Çantası",p:180,t:"Dökme"},{n:"Çoban Çökerten",p:180,t:"Dökme"},
+    {n:"Çöven Kökü",p:110,t:"Dökme"},{n:"Çuha Çiçeği",p:110,t:"Dökme"},
+    {n:"Defne Yaprağı",p:85,t:"Dökme"},{n:"Diş Otu",p:110,t:"Dökme"},
+    {n:"Dul Avrat Otu",p:320,t:"Dökme"},{n:"Ebegümeci Çiçeği",p:100,t:"Dökme"},
+    {n:"Ekinezya Çiçek",p:600,t:"Dökme"},{n:"Enginar Yaprağı",p:110,t:"Dökme"},
+    {n:"Fesleğen",p:165,t:"Dökme"},{n:"Funda Otu",p:60,t:"Dökme"},
+    {n:"Ginkgo Biloba Yaprağı",p:600,t:"Dökme"},{n:"Gül Kurusu Pembe Tomurcuk",p:1500,t:"Dökme"},
+    {n:"Gül Kurusu Kırmızı Tomurcuk",p:1500,t:"Dökme"},{n:"Hatmi Çiçeği",p:145,t:"Dökme"},
+    {n:"Hayıt Tohumu",p:110,t:"Dökme"},{n:"Hibiskus",p:125,t:"Dökme"},
+    {n:"Ihlamur Çiçek",p:330,t:"Dökme"},{n:"Ihlamur Yaprak",p:125,t:"Dökme"},
+    {n:"Isırgan Yaprağı",p:80,t:"Dökme"},{n:"Karabaş Otu Kelle",p:300,t:"Dökme"},
+    {n:"Kara Çaltı",p:145,t:"Dökme"},{n:"Karahindiba",p:100,t:"Dökme"},
+    {n:"Karahindiba Toz",p:220,t:"Dökme"},{n:"Kedi Otu Kökü",p:220,t:"Dökme"},
+    {n:"Kedi Otu Yaprak",p:60,t:"Dökme"},{n:"Kekik Bilye",p:330,t:"Dökme"},
+    {n:"Kiraz Sapı",p:165,t:"Dökme"},{n:"Koyun Otu",p:110,t:"Dökme"},
+    {n:"Kurt Pençesi",p:380,t:"Dökme"},{n:"Kuşburnu",p:130,t:"Dökme"},
+    {n:"Lavanta Çiçeği",p:170,t:"Dökme"},{n:"Mate",p:175,t:"Dökme"},
+    {n:"Melisa Limonlu",p:180,t:"Dökme"},{n:"Mercan Köşk",p:95,t:"Dökme"},
+    {n:"Mersin Yaprağı",p:130,t:"Dökme"},{n:"Meyan Kökü",p:110,t:"Dökme"},
+    {n:"Mısır Püskülü",p:1140,t:"Dökme"},{n:"Mürver Çiçeği",p:640,t:"Dökme"},
+    {n:"Oğul Otu",p:190,t:"Dökme"},{n:"Okaliptus Yaprağı",p:120,t:"Dökme"},
+    {n:"Ökse Otu",p:85,t:"Dökme"},{n:"Öksürük Otu",p:110,t:"Dökme"},
+    {n:"Papatya",p:500,t:"Dökme"},{n:"Pelin Otu",p:110,t:"Dökme"},
+    {n:"Peygamber Çiçeği",p:420,t:"Dökme"},{n:"Reyhan",p:170,t:"Dökme"},
+    {n:"Sarı Kantaron",p:140,t:"Dökme"},{n:"Sarı Solmaz",p:220,t:"Dökme"},
+    {n:"Sarmaşık Yaprağı",p:60,t:"Dökme"},{n:"Selvi Kozalağı",p:75,t:"Dökme"},
+    {n:"Sinameki",p:500,t:"Dökme"},{n:"Sinirli Otu",p:800,t:"Dökme"},
+    {n:"Stevia Şeker Otu",p:550,t:"Dökme"},{n:"Şahdere",p:540,t:"Dökme"},
+    {n:"Şerbetçi Otu",p:460,t:"Dökme"},{n:"Tarhun Otu",p:460,t:"Dökme"},
+    {n:"Üvez Otu",p:250,t:"Dökme"},{n:"Yakı Otu",p:275,t:"Dökme"},
+    {n:"Yasemin Çiçeği Beyaz",p:1650,t:"Dökme"},{n:"Yulaf Samanı",p:135,t:"Dökme"},
+    {n:"Yeşilçay",p:200,t:"Dökme"},{n:"Zeytin Yaprağı",p:20,t:"Dökme"}
+  ]},
+  { id:"ince-kalem", name:"İnce Kalem Ürünler", meta:"Birim: KG / Adet", products:[
+    {n:"Acı Badem",p:575,t:"İnce"},{n:"Acı Bakla",p:100,t:"İnce"},
+    {n:"Akbiber Tane",p:1200,t:"İnce"},{n:"Akbiber Toz",p:1650,t:"İnce"},
+    {n:"Alıç Meyvesi",p:70,t:"İnce"},{n:"Alman Taşı",p:280,t:"İnce"},
+    {n:"Amonyak Toz",p:500,t:"İnce"},{n:"Antep Fıstığı Toz",p:2800,t:"İnce"},
+    {n:"Balmumu 1. Kalite",p:645,t:"İnce"},{n:"Balmumu 2. Kalite",p:520,t:"İnce"},
+    {n:"Besbase",p:810,t:"İnce"},{n:"Beyaz Çay",p:540,t:"İnce"},
+    {n:"Bira Mayası",p:110,t:"İnce"},{n:"Boraks",p:265,t:"İnce"},
+    {n:"Buhur",p:110,t:"İnce"},{n:"Cavi Asilbent",p:500,t:"İnce"},
+    {n:"Çam Sakızı",p:430,t:"İnce"},{n:"Çarkıfelek",p:135,t:"İnce"},
+    {n:"Çekem",p:550,t:"İnce"},{n:"Çivit",p:520,t:"İnce"},
+    {n:"Çubuk Vanilya",p:460,t:"İnce"},{n:"Darıfülfül",p:500,t:"İnce"},
+    {n:"Demir Bozan",p:315,t:"İnce"},{n:"Demirhindi",p:600,t:"İnce"},
+    {n:"Deniz Kadayıfı Yerli",p:430,t:"İnce"},{n:"Deniz Kadayıfı İthal",p:1300,t:"İnce"},
+    {n:"Dut Kurusu",p:135,t:"İnce"},{n:"Ginseng Kökü",p:1700,t:"İnce"},
+    {n:"Ginseng Kökü Toz",p:2000,t:"İnce"},{n:"Goji Berry",p:700,t:"İnce"},
+    {n:"Gomalak",p:800,t:"İnce"},{n:"Göztaşı Tane",p:195,t:"İnce"},
+    {n:"Göztaşı Toz",p:215,t:"İnce"},{n:"Günlük",p:1700,t:"İnce"},
+    {n:"Hıthıt",p:1700,t:"İnce"},{n:"İğde Tozu",p:85,t:"İnce"},
+    {n:"İran Safranı 2. Kalite",p:5850,t:"İnce"},{n:"Jelatin Toz",p:195,t:"İnce"},
+    {n:"Kakule",p:1450,t:"İnce"},{n:"Kakule Toz",p:1700,t:"İnce"},
+    {n:"Kalem Kükürt",p:120,t:"İnce"},{n:"Karahalile",p:700,t:"İnce"},
+    {n:"Katı Kakao Yağı",p:800,t:"İnce"},{n:"Kebabiye",p:2600,t:"İnce"},
+    {n:"Keçi Boynuzu Harnup",p:90,t:"İnce"},{n:"Keçi Boynuzu Toz",p:130,t:"İnce"},
+    {n:"Kınakına",p:950,t:"İnce"},{n:"Kına RGS",p:110,t:"İnce"},
+    {n:"Kil Beyaz Toz",p:45,t:"İnce"},{n:"Kil Yeşil Tane",p:35,t:"İnce"},
+    {n:"Kil Yeşil Toz",p:40,t:"İnce"},{n:"Kilermeni",p:1900,t:"İnce"},
+    {n:"Kitre Yaprak",p:1800,t:"İnce"},{n:"Kızamık Şekeri",p:435,t:"İnce"},
+    {n:"Mahlep Tane",p:310,t:"İnce"},{n:"Mahlep Toz",p:310,t:"İnce"},
+    {n:"Mazı",p:220,t:"İnce"},{n:"Menengiç Tane",p:215,t:"İnce"},
+    {n:"Mentol Saf",p:1450,t:"İnce"},{n:"Meyan Balı",p:300,t:"İnce"},
+    {n:"Misk Amber",p:2500,t:"İnce"},{n:"Misk Safran Mürekkebi",p:1900,t:"İnce"},
+    {n:"Misk Toz",p:5850,t:"İnce"},{n:"Misvak Toz",p:250,t:"İnce"},
+    {n:"Muskat Hindistan Cevizi",p:1330,t:"İnce"},{n:"Naftalin Tablet",p:350,t:"İnce"},
+    {n:"Nar Kabuğu",p:45,t:"İnce"},{n:"Nişadır",p:150,t:"İnce"},
+    {n:"Nöbet Şekeri Beyaz",p:620,t:"İnce"},{n:"Nöbet Şekeri Safranlı",p:5000,t:"İnce"},
+    {n:"Öd Ağacı",p:500,t:"İnce"},{n:"Polen",p:380,t:"İnce"},
+    {n:"Rastık",p:575,t:"İnce"},{n:"Ravent",p:1400,t:"İnce"},
+    {n:"Reçine",p:170,t:"İnce"},{n:"Reishi Mantarı Toz",p:1750,t:"İnce"},
+    {n:"Rooibos Kırmızı Çay",p:700,t:"İnce"},{n:"Safran Aspir",p:80,t:"İnce"},
+    {n:"Sandaloz Sakızı",p:650,t:"İnce"},{n:"Sandaloz Sakızı Toz",p:70,t:"İnce"},
+    {n:"Sarı Halile",p:250,t:"İnce"},{n:"Sarısabır",p:650,t:"İnce"},
+    {n:"Seylan Çayı",p:400,t:"İnce"},{n:"Spirulina Toz Yosun",p:580,t:"İnce"},
+    {n:"Şap Kaya",p:90,t:"İnce"},{n:"Udi Hindi",p:2100,t:"İnce"},
+    {n:"Udi Hindi Toz",p:1000,t:"İnce"},{n:"Udul Kahir",p:335,t:"İnce"},
+    {n:"Üzüm Çekirdeği",p:70,t:"İnce"},{n:"Üzüm Çekirdeği Toz",p:90,t:"İnce"},
+    {n:"Vanilya Saf",p:1000,t:"İnce"},{n:"Yedi Kardeş Kanı",p:650,t:"İnce"},
+    {n:"Yeşil Çay",p:340,t:"İnce"},{n:"Yılan Gömleği",p:300,t:"İnce"},
+    {n:"Zamk Arabi",p:400,t:"İnce"},{n:"Zirai Kükürt Toz",p:140,t:"İnce"},
+    {n:"Zulumba",p:1100,t:"İnce"}
+  ]},
+  { id:"tohum", name:"Tohumlar", meta:"Birim: KG", products:[
+    {n:"Acı Çehre Tohumu",p:100,t:"Tohum"},{n:"Ardıç Tohumu",p:85,t:"Tohum"},
+    {n:"Aspir Tohumu",p:65,t:"Tohum"},{n:"Bamya Tohumu",p:920,t:"Tohum"},
+    {n:"Bezelye Tohumu",p:58,t:"Tohum"},{n:"Burçak Tohumu",p:75,t:"Tohum"},
+    {n:"Chia Tohumu",p:95,t:"Tohum"},{n:"Defne Tohumu",p:500,t:"Tohum"},
+    {n:"Dere Otu Tohumu",p:850,t:"Tohum"},{n:"Deve Dikeni Tohumu",p:155,t:"Tohum"},
+    {n:"Havuç Tohumu",p:85,t:"Tohum"},{n:"Hayıt Tohumu",p:165,t:"Tohum"},
+    {n:"Hıltan Tohumu",p:110,t:"Tohum"},{n:"Isırgan Tohumu",p:160,t:"Tohum"},
+    {n:"Ispanak Tohumu",p:130,t:"Tohum"},{n:"Karnıyarık Tohumu",p:200,t:"Tohum"},
+    {n:"Kendir Kenevir Tohumu",p:110,t:"Tohum"},{n:"Kereviz Tohumu",p:340,t:"Tohum"},
+    {n:"Keten Tohumu",p:100,t:"Tohum"},{n:"Keten Tohumu Toz",p:150,t:"Tohum"},
+    {n:"Kinoa Tohumu",p:200,t:"Tohum"},{n:"Kıvırcık Marul Tohumu",p:35,t:"Tohum"},
+    {n:"Marul Tohumu",p:200,t:"Tohum"},{n:"Maydanoz Tohumu",p:95,t:"Tohum"},
+    {n:"Mazı Tohumu",p:140,t:"Tohum"},{n:"Nar Çekirdeği",p:275,t:"Tohum"},
+    {n:"Nijer Tohumu",p:520,t:"Tohum"},{n:"Pazı Tohumu",p:95,t:"Tohum"},
+    {n:"Pırasa Tohumu",p:600,t:"Tohum"},{n:"Rezene Tohumu",p:200,t:"Tohum"},
+    {n:"Rezene Toz",p:215,t:"Tohum"},{n:"Roka Tohumu",p:215,t:"Tohum"},
+    {n:"Sarı Hardal Tohumu",p:230,t:"Tohum"},{n:"Semizotu Tohumu",p:70,t:"Tohum"},
+    {n:"Siyah Hardal Tohumu",p:425,t:"Tohum"},{n:"Süpürge Tohumu",p:250,t:"Tohum"},
+    {n:"Şalgam Tohumu",p:345,t:"Tohum"},{n:"Teff Tohumu",p:95,t:"Tohum"},
+    {n:"Tere Tohumu",p:275,t:"Tohum"},{n:"Turp Tohumu",p:210,t:"Tohum"},
+    {n:"Üzerlik Tohumu",p:110,t:"Tohum"}
+  ]},
+  { id:"baharat", name:"Sofralık Baharatlar", meta:"Birim: KG", products:[
+    {n:"Beyaz Haşhaş",p:245,t:"Baharat"},{n:"Beyaz Susam",p:125,t:"Baharat"},
+    {n:"Biber Acı Pul",p:200,t:"Baharat"},{n:"Biber Acı Toz",p:110,t:"Baharat"},
+    {n:"Biber Halis Pul",p:75,t:"Baharat"},{n:"Biber İpek Pul",p:75,t:"Baharat"},
+    {n:"Biber İsot",p:220,t:"Baharat"},{n:"Biber Tatlı Pul",p:250,t:"Baharat"},
+    {n:"Biber Tatlı Toz",p:215,t:"Baharat"},{n:"Biber Yağlı Yaprak",p:450,t:"Baharat"},
+    {n:"Biber Zehir Acı",p:75,t:"Baharat"},{n:"Çemen Tane",p:95,t:"Baharat"},
+    {n:"Çemen Toz",p:90,t:"Baharat"},{n:"Çörekotu Tane",p:95,t:"Baharat"},
+    {n:"Çörekotu Toz",p:200,t:"Baharat"},{n:"Dövme Pul Biber",p:225,t:"Baharat"},
+    {n:"Fajita Baharatı",p:275,t:"Baharat"},{n:"Havlıcan Tane",p:145,t:"Baharat"},
+    {n:"Havlıcan Toz",p:145,t:"Baharat"},{n:"Hindistan Cevizi Rende",p:390,t:"Baharat"},
+    {n:"Kahve Kreması",p:425,t:"Baharat"},{n:"Kajun Baharatı",p:410,t:"Baharat"},
+    {n:"Kakao Toz",p:460,t:"Baharat"},{n:"Karabiber Tane",p:700,t:"Baharat"},
+    {n:"Karabiber Toz",p:500,t:"Baharat"},{n:"Karabiber Kırmızı",p:1020,t:"Baharat"},
+    {n:"Karanfil Tane",p:360,t:"Baharat"},{n:"Karanfil Toz",p:470,t:"Baharat"},
+    {n:"Karbonat",p:45,t:"Baharat"},{n:"Kasap Köfte Baharatı",p:220,t:"Baharat"},
+    {n:"Kekik Tozu",p:250,t:"Baharat"},{n:"Kekik Tane",p:105,t:"Baharat"},
+    {n:"Kekik Bilye",p:600,t:"Baharat"},{n:"Kekik Zahter",p:350,t:"Baharat"},
+    {n:"Kahvaltılık Zahter 250gr",p:110,t:"Baharat"},{n:"Kırk Bir Çeşit Baharat",p:450,t:"Baharat"},
+    {n:"Kimyon Tane",p:120,t:"Baharat"},{n:"Kimyon Toz 1",p:120,t:"Baharat"},
+    {n:"Kimyon Toz 2",p:110,t:"Baharat"},{n:"Kişniş Tane",p:105,t:"Baharat"},
+    {n:"Kişniş Toz",p:180,t:"Baharat"},{n:"Köfte Baharatı Çiğ",p:280,t:"Baharat"},
+    {n:"Köri",p:300,t:"Baharat"},{n:"Krem Tartar",p:980,t:"Baharat"},
+    {n:"Kuş Üzümü",p:450,t:"Baharat"},{n:"Limon Otu Yaprak",p:100,t:"Baharat"},
+    {n:"Limon Tuzu Tane",p:340,t:"Baharat"},{n:"Limon Tuzu Toz",p:430,t:"Baharat"},
+    {n:"Mavi Haşhaş",p:200,t:"Baharat"},{n:"Nane",p:105,t:"Baharat"},
+    {n:"Nescafe Klasik",p:350,t:"Baharat"},{n:"Nescafe Gold",p:550,t:"Baharat"},
+    {n:"Pasta Süsü",p:45,t:"Baharat"},{n:"Pekmez Toprağı",p:30,t:"Baharat"},
+    {n:"Sarı Haşhaş",p:200,t:"Baharat"},{n:"Sarımsak Tane",p:320,t:"Baharat"},
+    {n:"Sarımsak Tozu",p:220,t:"Baharat"},{n:"Sarımsak Granür",p:260,t:"Baharat"},
+    {n:"Soğan Tozu",p:180,t:"Baharat"},{n:"Sumak İpek",p:200,t:"Baharat"},
+    {n:"Sumak Tane",p:300,t:"Baharat"},{n:"Sumak Toz",p:90,t:"Baharat"},
+    {n:"Taco Baharatı",p:375,t:"Baharat"},{n:"Tarçın Tozu",p:250,t:"Baharat"},
+    {n:"Tarçın Kesik",p:580,t:"Baharat"},{n:"Tavuk Baharatı",p:265,t:"Baharat"},
+    {n:"Tuzot",p:1100,t:"Baharat"},{n:"Yedi Türlü 7 Çeşit",p:385,t:"Baharat"},
+    {n:"Yenibahar Tane",p:320,t:"Baharat"},{n:"Yenibahar Toz",p:210,t:"Baharat"},
+    {n:"Yeşil Karabiber",p:1100,t:"Baharat"},{n:"Zencefil Tane",p:310,t:"Baharat"},
+    {n:"Zencefil Toz",p:330,t:"Baharat"},{n:"Zerdeçal Tane",p:140,t:"Baharat"},
+    {n:"Zerdeçal Toz",p:350,t:"Baharat"},{n:"Kızaran Simitlik Susam",p:125,t:"Baharat"},
+    {n:"Himalaya Tuzu Beyaz Tane",p:45,t:"Baharat"},{n:"Himalaya Tuzu Beyaz Toz",p:45,t:"Baharat"},
+    {n:"Himalaya Tuzu Pembe Tane",p:45,t:"Baharat"},{n:"Himalaya Tuzu Pembe Toz",p:45,t:"Baharat"},
+    {n:"Kara Buğday",p:100,t:"Baharat"}
+  ]}
+];
+
+// ════════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════════
+const selected = new Set(); // "catId::ürün adı"
+let activeCatId = null;
+
+// ════════════════════════════════════════════════════════════
+// SIDEBAR RENDER
+// ════════════════════════════════════════════════════════════
+function renderSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const totalProds = data.reduce((s, c) => s + c.products.length, 0);
+  document.getElementById('statTotal').textContent = totalProds;
+  document.getElementById('statCats').textContent = data.length;
+
+  let html = '<div class="sidebar-section">Kategoriler</div>';
+  data.forEach(cat => {
+    const catSel = cat.products.filter(p => selected.has(cat.id + '::' + p.n)).length;
+    html += `<button class="cat-btn" data-id="${cat.id}" onclick="selectCategory('${cat.id}')">
+      <span class="cat-name">${cat.name}</span>
+      ${catSel > 0 ? `<span class="cat-sel">✓${catSel}</span>` : ''}
+      <span class="cat-count">${cat.products.length}</span>
+    </button>`;
+  });
+  sidebar.innerHTML = html;
+}
+
+// ════════════════════════════════════════════════════════════
+// KATEGORİ SEÇ
+// ════════════════════════════════════════════════════════════
+function selectCategory(id) {
+  activeCatId = id;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`.cat-btn[data-id="${id}"]`);
+  if (btn) btn.classList.add('active');
+  renderProducts();
+}
+
+// ════════════════════════════════════════════════════════════
+// ÜRÜN LİSTESİ RENDER
+// ════════════════════════════════════════════════════════════
+function renderProducts() {
+  const cat = data.find(c => c.id === activeCatId);
+  if (!cat) return;
+
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+  document.getElementById('contentTitle').textContent = cat.name;
+  document.getElementById('contentSub').textContent = `${cat.products.length} ürün · ${cat.meta}`;
+
+  let rows = '';
+  let visibleCount = 0;
+  cat.products.forEach(p => {
+    const key = cat.id + '::' + p.n;
+    const isSel = selected.has(key);
+    const matchesQuery = !query || p.n.toLowerCase().includes(query) || (p.t && p.t.toLowerCase().includes(query));
+    const hidden = !matchesQuery ? 'hidden' : '';
+    if (matchesQuery) visibleCount++;
+
+    const tagCls = getTagClass(p.t);
+    const tag = p.t ? `<span class="tag ${tagCls}">${p.t}</span>` : '';
+    const priceStr = p.p > 0 ? `₺${p.p.toLocaleString('tr-TR')}` : '—';
+
+    rows += `<tr class="${isSel ? 'selected' : ''} ${hidden}" onclick="toggleRow('${key}', this)">
+      <td><input type="checkbox" class="cb" ${isSel ? 'checked' : ''} onclick="event.stopPropagation(); toggleRow('${key}', this.closest('tr'))"></td>
+      <td>${p.n}</td>
+      <td>${tag}</td>
+      <td class="price-cell">${priceStr}</td>
+      <td style="font-size:11px;color:#9A8870;">${cat.meta}</td>
+    </tr>`;
+  });
+
+  if (visibleCount === 0) {
+    document.getElementById('productScroll').innerHTML = `<div class="empty-state">
+      <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      "${query}" için sonuç bulunamadı
+    </div>`;
+    return;
+  }
+
+  document.getElementById('productScroll').innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Ürün Adı</th>
+          <th>Tip</th>
+          <th>Toptan Fiyat</th>
+          <th>Ambalaj</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+
+  updateUI();
+}
+
+function getTagClass(t) {
+  if (!t) return '';
+  const l = t.toLowerCase();
+  if (l.includes('esans') || l.includes('aroma')) return 'esans';
+  if (l.includes('dökme')) return 'dokme';
+  if (l.includes('orika')) return 'orika';
+  if (l.includes('baharat')) return 'baharat';
+  if (l.includes('çocuk') || l.includes('kids') || l.includes('bebek')) return 'cocuk';
+  if (l.includes('karışım')) return 'karısım';
+  return '';
+}
+
+// ════════════════════════════════════════════════════════════
+// CHECKBOX TOGGLE
+// ════════════════════════════════════════════════════════════
+function toggleRow(key, row) {
+  if (selected.has(key)) {
+    selected.delete(key);
+    row.classList.remove('selected');
+    row.querySelector('.cb').checked = false;
+  } else {
+    selected.add(key);
+    row.classList.add('selected');
+    row.querySelector('.cb').checked = true;
+  }
+  updateUI();
+  updateSidebarBadge();
+}
+
+function selectAllVisible() {
+  const cat = data.find(c => c.id === activeCatId);
+  if (!cat) return;
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  cat.products.forEach(p => {
+    if (!query || p.n.toLowerCase().includes(query)) {
+      selected.add(cat.id + '::' + p.n);
+    }
+  });
+  renderProducts();
+  updateSidebarBadge();
+}
+
+function clearAllVisible() {
+  const cat = data.find(c => c.id === activeCatId);
+  if (!cat) return;
+  cat.products.forEach(p => selected.delete(cat.id + '::' + p.n));
+  renderProducts();
+  updateSidebarBadge();
+}
+
+function clearAll() {
+  selected.clear();
+  renderProducts();
+  renderSidebar();
+  if (activeCatId) {
+    const btn = document.querySelector(`.cat-btn[data-id="${activeCatId}"]`);
+    if (btn) btn.classList.add('active');
+  }
+  updateUI();
+}
+
+// ════════════════════════════════════════════════════════════
+// UI GÜNCELLE
+// ════════════════════════════════════════════════════════════
+function updateUI() {
+  const count = selected.size;
+  document.getElementById('statSelected').textContent = count;
+  document.getElementById('panelCount').textContent = count;
+  document.getElementById('topExportBtn').disabled = count === 0;
+
+  const badge = document.getElementById('selectedBadge');
+  if (count > 0) {
+    badge.textContent = count + ' seçili';
+    badge.classList.add('show');
+  } else {
+    badge.classList.remove('show');
+  }
+
+  const panel = document.getElementById('selectionPanel');
+  if (count > 0) panel.classList.add('show');
+  else panel.classList.remove('show');
+}
+
+function updateSidebarBadge() {
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    const id = btn.dataset.id;
+    const cat = data.find(c => c.id === id);
+    if (!cat) return;
+    const catSel = cat.products.filter(p => selected.has(id + '::' + p.n)).length;
+    let selSpan = btn.querySelector('.cat-sel');
+    if (catSel > 0) {
+      if (!selSpan) {
+        selSpan = document.createElement('span');
+        selSpan.className = 'cat-sel';
+        btn.insertBefore(selSpan, btn.querySelector('.cat-count'));
+      }
+      selSpan.textContent = '✓' + catSel;
+    } else if (selSpan) {
+      selSpan.remove();
+    }
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// EXPORT
+// ════════════════════════════════════════════════════════════
+function exportSelected() {
+  if (selected.size === 0) return;
+
+  // Seçili ürünleri çıkar
+  const rows = [];
+  data.forEach(cat => {
+    cat.products.forEach(p => {
+      const key = cat.id + '::' + p.n;
+      if (selected.has(key)) {
+        rows.push({ kategori: cat.name, urun: p.n, tip: p.t, fiyat: p.p, ambalaj: cat.meta });
+      }
+    });
+  });
+
+  // CSV oluştur
+  const header = 'Kategori;Ürün Adı;Tip;Toptan Fiyat (TL);Ambalaj\n';
+  const body = rows.map(r =>
+    [r.kategori, r.urun, r.tip, r.fiyat > 0 ? r.fiyat : 'Fiyat alınız', r.ambalaj]
+      .map(c => String(c).includes(';') ? `"${c}"` : c)
+      .join(';')
+  ).join('\n');
+
+  const bom = '\ufeff';
+  const blob = new Blob([bom + header + body], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'cemilefendi_en_cok_satanlar.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ════════════════════════════════════════════════════════════
+// ARAMA
+// ════════════════════════════════════════════════════════════
+document.getElementById('searchInput').addEventListener('input', () => {
+  if (activeCatId) renderProducts();
+});
+
+// ════════════════════════════════════════════════════════════
+// BAŞLAT
+// ════════════════════════════════════════════════════════════
+renderSidebar();
+</script>
+</body>
+</html>
