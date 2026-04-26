@@ -3,452 +3,449 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cemilefendi · Ürün Dashboard</title>
+<title>Cemilefendi · Yönetim Paneli</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-html, body { height:100%; }
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Arial,sans-serif;background:#F0EBE3;color:#1A1208;display:flex;height:100vh;overflow:hidden}
 
-body {
-  font-family: Arial, sans-serif;
-  background: #F0EBE3;
-  color: #1A1208;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  overflow: hidden;
-}
+/* ══════════ ANA SIDEBAR ══════════ */
+.main-nav{width:220px;flex-shrink:0;background:#1F1709;color:#E8D5BA;display:flex;flex-direction:column;border-right:1px solid rgba(232,213,186,.08)}
+.mn-brand{padding:20px 18px 18px;border-bottom:1px solid rgba(232,213,186,.08);display:flex;align-items:center;gap:9px}
+.mn-brand-mark{font-size:18px;font-weight:700;letter-spacing:.03em;color:#E8D5BA}
+.mn-brand-mark span{color:#B85C3C}
+.mn-brand-tag{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(232,213,186,.4);font-weight:600;margin-top:2px}
 
-/* ── TOPBAR ── */
-.topbar {
-  background: #2A1F12;
-  color: #F0EBE3;
-  padding: 0 24px;
-  height: 56px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex-shrink: 0;
-  border-bottom: 2px solid #B85C3C;
-}
-.topbar-brand {
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #E8D5BA;
-  flex-shrink: 0;
-}
-.topbar-brand span { color: #B85C3C; }
+.mn-section{padding:14px 12px 6px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,213,186,.3);font-weight:700}
 
-.topbar-search {
-  flex: 1;
-  max-width: 380px;
-  position: relative;
-}
-.topbar-search input {
-  width: 100%;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(232,213,186,0.2);
-  border-radius: 6px;
-  padding: 7px 12px 7px 34px;
-  color: #F0EBE3;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  outline: none;
-}
-.topbar-search input::placeholder { color: rgba(232,213,186,0.4); }
-.topbar-search input:focus { border-color: #B85C3C; }
-.topbar-search svg {
-  position: absolute; left: 10px; top: 50%;
-  transform: translateY(-50%);
-  color: rgba(232,213,186,0.4);
-}
+.mn-item{display:flex;align-items:center;gap:11px;padding:10px 16px;color:rgba(232,213,186,.65);font-size:13px;cursor:pointer;border-left:3px solid transparent;transition:all .15s;text-decoration:none}
+.mn-item:hover{background:rgba(232,213,186,.04);color:#E8D5BA}
+.mn-item.active{background:rgba(184,92,60,.16);color:#E8D5BA;border-left-color:#B85C3C}
+.mn-item svg{flex-shrink:0;opacity:.7}
+.mn-item.active svg{opacity:1;color:#B85C3C}
+.mn-item-name{flex:1}
+.mn-item-badge{background:rgba(232,213,186,.1);color:rgba(232,213,186,.55);font-size:10px;font-weight:700;padding:2px 7px;border-radius:9px;flex-shrink:0}
+.mn-item.active .mn-item-badge{background:rgba(184,92,60,.3);color:#fff}
 
-.topbar-stats {
-  display: flex;
-  gap: 20px;
-  margin-left: auto;
-  flex-shrink: 0;
-}
-.topbar-stat {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  color: rgba(232,213,186,0.7);
-}
-.topbar-stat strong {
-  color: #E8D5BA;
-  font-size: 15px;
-  font-weight: 700;
-}
+.mn-spacer{flex:1}
+.mn-footer{padding:10px 16px;border-top:1px solid rgba(232,213,186,.08);font-size:10px;color:rgba(232,213,186,.3);line-height:1.5}
 
-.btn-export {
-  background: #B85C3C;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 16px;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  letter-spacing: 0.04em;
-  transition: background 0.15s;
-  flex-shrink: 0;
-}
-.btn-export:hover { background: #9A4A2E; }
-.btn-export:disabled { background: #7A6B55; cursor: default; }
+/* ══════════ ANA İÇERİK ALANI ══════════ */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#F0EBE3}
 
-/* ── LAYOUT ── */
-.layout {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-}
+/* ── Üst topbar (her sayfada) ── */
+.top{background:#fff;border-bottom:1px solid rgba(42,31,18,.08);padding:0 28px;height:60px;display:flex;align-items:center;gap:18px;flex-shrink:0}
+.top-title{font-size:18px;font-weight:700;color:#2A1F12}
+.top-sub{font-size:11px;color:#9A8870;margin-top:1px}
+.top-search{flex:1;max-width:340px;position:relative;margin-left:24px}
+.top-search input{width:100%;background:#F0EBE3;border:1px solid rgba(42,31,18,.1);border-radius:6px;padding:8px 12px 8px 34px;color:#2A1F12;font-family:Arial,sans-serif;font-size:13px;outline:none;transition:border .15s}
+.top-search input:focus{border-color:#B85C3C}
+.top-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:rgba(42,31,18,.4)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.top-stat{font-size:11px;color:#7A6B55;display:flex;align-items:center;gap:5px}
+.top-stat strong{color:#2A1F12;font-weight:700;font-size:14px}
+.top-icon-btn{background:transparent;border:1px solid rgba(42,31,18,.12);border-radius:6px;padding:8px;cursor:pointer;color:#5D3F26;display:flex;align-items:center;justify-content:center;transition:all .15s;position:relative}
+.top-icon-btn:hover{background:rgba(42,31,18,.05);border-color:rgba(42,31,18,.25)}
 
-/* ── SIDEBAR ── */
-.sidebar {
-  width: 240px;
-  flex-shrink: 0;
-  background: #2A1F12;
-  overflow-y: auto;
-  padding: 12px 0;
-  border-right: 1px solid rgba(232,213,186,0.1);
-}
-.sidebar::-webkit-scrollbar { width: 4px; }
-.sidebar::-webkit-scrollbar-track { background: transparent; }
-.sidebar::-webkit-scrollbar-thumb { background: rgba(232,213,186,0.2); border-radius: 2px; }
+/* ── Sayfa içeriği ── */
+.page{flex:1;overflow-y:auto;padding:24px 28px}
+.page::-webkit-scrollbar{width:6px}
+.page::-webkit-scrollbar-thumb{background:rgba(42,31,18,.15);border-radius:3px}
 
-.sidebar-section {
-  padding: 6px 12px 4px;
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(232,213,186,0.3);
-  font-weight: 700;
-}
+/* ════════════ DASHBOARD ANA SAYFA ════════════ */
+.welcome{margin-bottom:28px}
+.welcome h1{font-size:26px;font-weight:700;color:#2A1F12;margin-bottom:6px}
+.welcome p{font-size:13px;color:#7A6B55}
 
-.cat-btn {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  padding: 9px 16px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  color: rgba(232,213,186,0.65);
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  transition: all 0.15s;
-  gap: 10px;
-  line-height: 1.3;
-}
-.cat-btn:hover {
-  background: rgba(232,213,186,0.06);
-  color: #E8D5BA;
-}
-.cat-btn.active {
-  background: rgba(184,92,60,0.18);
-  color: #E8D5BA;
-  border-left: 3px solid #B85C3C;
-  padding-left: 13px;
-}
-.cat-btn .cat-name { flex: 1; }
-.cat-btn .cat-count {
-  font-size: 10px;
-  background: rgba(232,213,186,0.1);
-  color: rgba(232,213,186,0.5);
-  padding: 1px 6px;
-  border-radius: 10px;
-  flex-shrink: 0;
-}
-.cat-btn.active .cat-count {
-  background: rgba(184,92,60,0.3);
-  color: #E8D5BA;
-}
-.cat-btn .cat-sel {
-  font-size: 10px;
-  color: #B85C3C;
-  font-weight: 700;
-  flex-shrink: 0;
-}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:28px}
+.stat-card{background:#fff;border-radius:10px;padding:18px 20px;border:1px solid rgba(42,31,18,.06);position:relative;overflow:hidden;cursor:pointer;transition:all .2s}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(42,31,18,.08)}
+.stat-card-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.stat-card-num{font-size:28px;font-weight:700;color:#2A1F12;line-height:1;margin-bottom:6px}
+.stat-card-label{font-size:11px;color:#7A6B55;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
 
-/* ── CONTENT ── */
-.content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: #F0EBE3;
-}
+.sc-products .stat-card-icon{background:rgba(184,92,60,.12);color:#B85C3C}
+.sc-cats .stat-card-icon{background:rgba(93,107,62,.14);color:#5D6B3E}
+.sc-sets .stat-card-icon{background:rgba(120,60,184,.12);color:#7830A0}
+.sc-designs .stat-card-icon{background:rgba(60,120,184,.12);color:#3C78B8}
+.sc-selected .stat-card-icon{background:rgba(184,150,60,.14);color:#8A6B1A}
 
-.content-header {
-  padding: 16px 24px 12px;
-  border-bottom: 1px solid rgba(42,31,18,0.1);
-  background: #F0EBE3;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-shrink: 0;
-}
-.content-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: #2A1F12;
-}
-.content-sub {
-  font-size: 11px;
-  color: #7A6B55;
-  margin-top: 2px;
-}
-.content-header-right {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+.section-title{font-size:14px;font-weight:700;color:#2A1F12;margin-bottom:14px;display:flex;align-items:center;gap:10px;letter-spacing:.02em}
+.section-title-line{flex:1;height:1px;background:rgba(42,31,18,.08)}
+.section-action{font-size:12px;color:#B85C3C;cursor:pointer;font-weight:600}
+.section-action:hover{text-decoration:underline}
 
-.btn-sel-all {
-  background: transparent;
-  border: 1px solid rgba(42,31,18,0.2);
-  border-radius: 5px;
-  padding: 5px 12px;
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  color: #5D3F26;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.btn-sel-all:hover { background: rgba(42,31,18,0.06); }
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
+@media (max-width: 900px){.dash-grid{grid-template-columns:1fr}}
 
-.selected-badge {
-  background: #B85C3C;
-  color: white;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 12px;
-  display: none;
-}
-.selected-badge.show { display: inline-block; }
+.dash-panel{background:#fff;border-radius:10px;border:1px solid rgba(42,31,18,.06);padding:18px 20px}
+.dash-panel-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dash-panel-hdr h3{font-size:13px;font-weight:700;color:#2A1F12;flex:1}
+.dash-panel-empty{padding:30px 10px;text-align:center;color:#B8A48C;font-size:12px;font-style:italic}
 
-/* ── PRODUCT TABLE ── */
-.product-scroll {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0;
-}
-.product-scroll::-webkit-scrollbar { width: 6px; }
-.product-scroll::-webkit-scrollbar-track { background: transparent; }
-.product-scroll::-webkit-scrollbar-thumb { background: rgba(42,31,18,0.15); border-radius: 3px; }
+/* ── Quick categories ── */
+.quick-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.quick-cat-btn{background:#FAF7F1;border:1px solid rgba(42,31,18,.08);border-radius:8px;padding:12px 14px;text-align:left;cursor:pointer;transition:all .15s;color:#2A1F12}
+.quick-cat-btn:hover{background:#F4EFE6;border-color:#B85C3C;transform:translateY(-1px)}
+.qc-name{font-size:12px;font-weight:600;line-height:1.3;margin-bottom:4px}
+.qc-count{font-size:10px;color:#9A8870}
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-thead {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: #EDE4D8;
-}
-thead th {
-  padding: 10px 16px;
-  text-align: left;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #7A6B55;
-  border-bottom: 1px solid rgba(42,31,18,0.12);
-}
-thead th:first-child { width: 48px; text-align: center; }
-thead th:last-child { width: 120px; }
+/* ── Set list (dashboard) ── */
+.set-list-mini{display:flex;flex-direction:column;gap:6px}
+.set-list-mini-item{display:flex;align-items:center;gap:10px;padding:9px 11px;background:#FAF7F1;border-radius:7px;border:1px solid rgba(42,31,18,.05);cursor:pointer;transition:all .15s}
+.set-list-mini-item:hover{background:#F4EFE6;border-color:rgba(184,92,60,.3)}
+.slm-icon{width:28px;height:28px;border-radius:6px;background:rgba(120,60,184,.12);color:#7830A0;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.slm-info{flex:1;min-width:0}
+.slm-name{font-size:13px;font-weight:600;color:#2A1F12;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slm-count{font-size:11px;color:#9A8870}
 
-tbody tr {
-  border-bottom: 1px solid rgba(42,31,18,0.06);
-  transition: background 0.1s;
-  cursor: pointer;
-}
-tbody tr:hover { background: rgba(184,92,60,0.05); }
-tbody tr.selected { background: rgba(184,92,60,0.08); }
-tbody tr.hidden { display: none; }
+/* ════════════ KATEGORI SAYFASI ════════════ */
+.cat-layout{display:flex;flex:1;gap:0;height:100%;background:#F0EBE3}
+.page.no-padding{padding:0 !important}
+.cat-list{width:240px;flex-shrink:0;background:#fff;border-right:1px solid rgba(42,31,18,.06);overflow-y:auto;padding:14px 0}
+.cat-list::-webkit-scrollbar{width:4px}
+.cat-list::-webkit-scrollbar-thumb{background:rgba(42,31,18,.15);border-radius:2px}
+.cat-list-section{padding:8px 16px 6px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#9A8870;font-weight:700}
+.cat-list-btn{display:flex;align-items:center;width:100%;padding:9px 16px;background:transparent;border:none;cursor:pointer;text-align:left;color:#5D3F26;font-family:Arial,sans-serif;font-size:12px;transition:all .15s;gap:8px;line-height:1.3;border-left:3px solid transparent}
+.cat-list-btn:hover{background:#F4EFE6}
+.cat-list-btn.active{background:rgba(184,92,60,.1);color:#2A1F12;border-left-color:#B85C3C;font-weight:700}
+.cat-list-btn .clb-name{flex:1}
+.cat-list-btn .clb-count{font-size:10px;background:rgba(42,31,18,.07);color:#7A6B55;padding:1px 6px;border-radius:9px;flex-shrink:0}
+.cat-list-btn.active .clb-count{background:#B85C3C;color:#fff}
+.cat-list-btn .clb-sel{font-size:10px;color:#B85C3C;font-weight:700;flex-shrink:0}
+.cat-list-btn .clb-design{font-size:10px;color:#5D6B3E;flex-shrink:0}
 
-tbody td {
-  padding: 11px 16px;
-  font-size: 13px;
-  color: #2A1F12;
-}
-tbody td:first-child {
-  text-align: center;
-  padding: 11px 8px;
-}
+.cat-content{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#F0EBE3}
+.cat-content-hdr{padding:16px 24px 12px;background:#F0EBE3;border-bottom:1px solid rgba(42,31,18,.08);display:flex;align-items:center;gap:14px}
+.cc-info h2{font-size:16px;font-weight:700;color:#2A1F12;margin-bottom:2px}
+.cc-info p{font-size:11px;color:#9A8870}
+.cc-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
 
-/* Checkbox */
-.cb {
-  width: 17px;
-  height: 17px;
-  cursor: pointer;
-  accent-color: #B85C3C;
-}
+.btn-sm{background:transparent;border:1px solid rgba(42,31,18,.18);border-radius:5px;padding:6px 12px;font-family:Arial,sans-serif;font-size:11px;color:#5D3F26;cursor:pointer;transition:all .15s;white-space:nowrap;font-weight:500}
+.btn-sm:hover{background:rgba(42,31,18,.04)}
+.btn-sm.primary{background:#B85C3C;border-color:#B85C3C;color:#fff;font-weight:700}
+.btn-sm.primary:hover{background:#9A4A2E}
+.btn-sm.green{background:rgba(93,107,62,.12);border-color:rgba(93,107,62,.4);color:#3a6a1a;font-weight:700}
+.btn-sm.green:hover{background:rgba(93,107,62,.22)}
+.sel-badge{background:#B85C3C;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px;display:none}
+.sel-badge.show{display:inline-block}
 
-.tag {
-  display: inline-block;
-  font-size: 10px;
-  padding: 2px 7px;
-  border-radius: 10px;
-  font-weight: 600;
-  background: rgba(93,107,62,0.1);
-  color: #5D6B3E;
-}
-.tag.esans { background: rgba(184,92,60,0.1); color: #B85C3C; }
-.tag.dokme { background: rgba(42,31,18,0.08); color: #5D3F26; }
-.tag.orika { background: rgba(93,107,62,0.12); color: #4A7A2A; }
-.tag.baharat { background: rgba(184,150,60,0.12); color: #8A6B1A; }
-.tag.cocuk { background: rgba(60,120,184,0.1); color: #3C78B8; }
-.tag.karısım { background: rgba(120,60,184,0.1); color: #7830A0; }
+/* Add to set dropdown */
+.add-set-wrap{position:relative}
+.add-set-dropdown{position:absolute;top:calc(100% + 6px);right:0;background:#2A1F12;border:1px solid rgba(232,213,186,.2);border-radius:6px;padding:6px;z-index:200;min-width:200px;box-shadow:0 4px 16px rgba(0,0,0,.4);display:none}
+.add-set-dropdown.open{display:block}
+.add-set-dropdown .asd-title{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(232,213,186,.35);padding:5px 7px 8px;font-weight:700}
+.add-set-opt{display:flex;align-items:center;padding:7px 9px;border-radius:4px;cursor:pointer;font-size:12px;color:#E8D5BA;gap:7px;transition:background .12s}
+.add-set-opt:hover{background:rgba(232,213,186,.1)}
+.add-set-opt .asc{font-size:9px;color:rgba(232,213,186,.4);margin-left:auto}
 
-.price-cell {
-  font-weight: 700;
-  font-size: 13px;
-  color: #2A1F12;
-}
+/* Tablo */
+.prod-scroll{flex:1;overflow-y:auto;background:#fff}
+.prod-scroll::-webkit-scrollbar{width:6px}
+.prod-scroll::-webkit-scrollbar-thumb{background:rgba(42,31,18,.15);border-radius:3px}
+table{width:100%;border-collapse:collapse}
+thead{position:sticky;top:0;z-index:10;background:#F4EFE6}
+thead th{padding:10px 14px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7A6B55;border-bottom:1px solid rgba(42,31,18,.1)}
+thead th:first-child{width:44px;text-align:center}
+tbody tr{border-bottom:1px solid rgba(42,31,18,.05);transition:background .1s;cursor:pointer}
+tbody tr:hover{background:rgba(184,92,60,.04)}
+tbody tr.selected{background:rgba(184,92,60,.09)}
+tbody td{padding:10px 14px;font-size:13px;color:#2A1F12}
+tbody td:first-child{text-align:center;padding:10px 6px}
+.cb{width:16px;height:16px;cursor:pointer;accent-color:#B85C3C}
+.tag{display:inline-block;font-size:10px;padding:2px 6px;border-radius:8px;font-weight:600;background:rgba(93,107,62,.1);color:#5D6B3E}
+.tag.esans{background:rgba(184,92,60,.1);color:#B85C3C}
+.tag.dokme{background:rgba(42,31,18,.08);color:#5D3F26}
+.tag.orika{background:rgba(93,107,62,.12);color:#4A7A2A}
+.tag.baharat{background:rgba(184,150,60,.12);color:#8A6B1A}
+.tag.cocuk{background:rgba(60,120,184,.1);color:#3C78B8}
+.in-set-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5D6B3E;margin-left:6px;vertical-align:middle}
+.price-cell{font-weight:700}
+.btn-design{background:transparent;border:1px solid rgba(184,92,60,.4);color:#B85C3C;border-radius:4px;padding:4px 9px;font-family:Arial,sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn-design:hover{background:#B85C3C;color:#fff}
+.btn-design.has-design{background:#5D6B3E;border-color:#5D6B3E;color:#fff}
+.btn-design.has-design:hover{background:#4A5530}
 
-/* ── SEÇIM PANELİ ── */
-.selection-panel {
-  position: fixed;
-  bottom: 0;
-  left: 240px;
-  right: 0;
-  background: #2A1F12;
-  color: #E8D5BA;
-  padding: 14px 24px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  transform: translateY(100%);
-  transition: transform 0.25s ease;
-  border-top: 2px solid #B85C3C;
-  z-index: 50;
-}
-.selection-panel.show { transform: translateY(0); }
-.selection-panel-text { flex: 1; font-size: 13px; }
-.selection-panel-text strong { color: #fff; font-size: 16px; }
-.btn-clear {
-  background: transparent;
-  border: 1px solid rgba(232,213,186,0.3);
-  color: rgba(232,213,186,0.7);
-  border-radius: 5px;
-  padding: 7px 14px;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.btn-clear:hover { border-color: rgba(232,213,186,0.6); color: #E8D5BA; }
-.btn-export-panel {
-  background: #B85C3C;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 20px;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.btn-export-panel:hover { background: #9A4A2E; }
+/* ════════════ SETLER SAYFASI ════════════ */
+.sets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.set-card{background:#fff;border:1px solid rgba(42,31,18,.06);border-radius:10px;padding:18px;cursor:pointer;transition:all .2s;position:relative}
+.set-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(42,31,18,.08);border-color:rgba(184,92,60,.3)}
+.set-card-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.set-card-icon{width:36px;height:36px;background:rgba(120,60,184,.12);color:#7830A0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.set-card-name{flex:1;font-size:14px;font-weight:700;color:#2A1F12;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set-card-count{font-size:11px;color:#7A6B55;letter-spacing:.04em}
+.set-card-thumbs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;min-height:24px}
+.set-card-thumb{font-size:10px;background:#F4EFE6;color:#5D3F26;padding:2px 7px;border-radius:5px}
+.set-card-thumb-more{font-size:10px;background:#B85C3C;color:#fff;padding:2px 7px;border-radius:5px;font-weight:700}
+.set-card-actions{position:absolute;top:14px;right:14px;display:flex;gap:6px;opacity:0;transition:opacity .15s}
+.set-card:hover .set-card-actions{opacity:1}
+.set-card-act-btn{background:rgba(42,31,18,.06);border:none;width:24px;height:24px;border-radius:5px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#5D3F26;transition:background .12s}
+.set-card-act-btn:hover{background:rgba(42,31,18,.15)}
+.set-card-act-btn.del:hover{background:rgba(192,57,43,.2);color:#c0392b}
 
-/* ── BOŞ DURUM ── */
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 300px;
-  color: #B8A48C;
-  font-size: 14px;
-  gap: 8px;
-}
-.empty-state svg { opacity: 0.3; }
+.btn-new-set-big{width:100%;background:transparent;border:2px dashed rgba(42,31,18,.2);border-radius:10px;padding:24px;font-family:Arial,sans-serif;font-size:13px;color:#7A6B55;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600}
+.btn-new-set-big:hover{border-color:#B85C3C;color:#B85C3C;background:rgba(184,92,60,.04)}
+
+.empty-page{padding:60px 20px;text-align:center;color:#B8A48C}
+.empty-page svg{margin-bottom:14px;opacity:.4}
+.empty-page-title{font-size:16px;font-weight:700;color:#2A1F12;margin-bottom:6px}
+.empty-page-sub{font-size:13px;color:#7A6B55;margin-bottom:18px;max-width:380px;margin-left:auto;margin-right:auto}
+
+/* ════════════ EN ÇOK SATANLAR SAYFASI ════════════ */
+.enc-summary{background:#fff;border-radius:10px;padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:18px;border:1px solid rgba(42,31,18,.06)}
+.enc-icon{width:48px;height:48px;background:rgba(184,150,60,.18);color:#8A6B1A;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.enc-info{flex:1}
+.enc-info h2{font-size:18px;font-weight:700;color:#2A1F12;margin-bottom:4px}
+.enc-info p{font-size:12px;color:#7A6B55}
+.enc-actions{display:flex;gap:8px;flex-shrink:0}
+
+/* ════════════ TASARIMLAR SAYFASI ════════════ */
+.designs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.design-prod-card{background:#fff;border-radius:10px;border:1px solid rgba(42,31,18,.06);overflow:hidden;cursor:pointer;transition:all .2s}
+.design-prod-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(42,31,18,.08)}
+.dpc-thumb{width:100%;height:170px;background:#EDE4D8;display:flex;align-items:center;justify-content:center;color:#B8A48C;overflow:hidden;position:relative}
+.dpc-thumb img{width:100%;height:100%;object-fit:cover}
+.dpc-count-badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;backdrop-filter:blur(4px)}
+.dpc-info{padding:11px 13px}
+.dpc-name{font-size:13px;font-weight:600;color:#2A1F12;line-height:1.3;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dpc-cat{font-size:10px;color:#9A8870;letter-spacing:.04em}
+
+/* ══════════ DESIGN MODAL ══════════ */
+.dmodal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:400;display:none;align-items:center;justify-content:center;padding:20px}
+.dmodal-overlay.open{display:flex}
+.dmodal{background:#F0EBE3;border-radius:10px;width:100%;max-width:780px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.dmodal-hdr{background:#2A1F12;color:#E8D5BA;padding:16px 22px;display:flex;align-items:center;gap:12px}
+.dmodal-hdr-info{flex:1}
+.dmodal-hdr-info h2{font-size:16px;font-weight:700;margin-bottom:2px}
+.dmodal-hdr-info p{font-size:11px;color:rgba(232,213,186,.6)}
+.dmodal-close{background:transparent;border:none;color:rgba(232,213,186,.6);font-size:22px;cursor:pointer;padding:0 6px;line-height:1}
+.dmodal-close:hover{color:#fff}
+.dmodal-body{flex:1;overflow-y:auto;padding:20px 22px}
+
+.upload-zone{border:2px dashed rgba(184,92,60,.4);border-radius:8px;padding:30px 20px;text-align:center;cursor:pointer;transition:all .2s;background:rgba(184,92,60,.04);margin-bottom:20px}
+.upload-zone:hover{background:rgba(184,92,60,.08);border-color:#B85C3C}
+.upload-zone.dragover{background:rgba(184,92,60,.15);border-color:#B85C3C;border-style:solid}
+.upload-zone svg{color:#B85C3C;margin-bottom:8px}
+.upload-zone-title{font-size:13px;font-weight:700;color:#2A1F12;margin-bottom:4px}
+.upload-zone-sub{font-size:11px;color:#7A6B55}
+
+.design-grid-modal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.design-item{background:#fff;border:1px solid rgba(42,31,18,.1);border-radius:8px;overflow:hidden;position:relative;transition:transform .15s}
+.design-item:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.design-item-img{width:100%;height:150px;object-fit:cover;background:#EDE4D8;cursor:pointer;display:block}
+.design-item-actions{display:flex;border-top:1px solid rgba(42,31,18,.08)}
+.design-item-actions button{flex:1;background:transparent;border:none;padding:7px;font-family:Arial,sans-serif;font-size:11px;color:#5D3F26;cursor:pointer;transition:background .12s;display:flex;align-items:center;justify-content:center;gap:4px}
+.design-item-actions button:hover{background:rgba(42,31,18,.06)}
+.design-item-actions button.del{color:#c0392b}
+.design-item-actions button + button{border-left:1px solid rgba(42,31,18,.08)}
+.design-item-name{padding:5px 9px;font-size:11px;color:#7A6B55;border-top:1px solid rgba(42,31,18,.08);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.note-section{margin-top:14px}
+.note-label{font-size:11px;font-weight:700;color:#7A6B55;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;display:block}
+.note-textarea{width:100%;min-height:120px;background:#fff;border:1px solid rgba(42,31,18,.15);border-radius:6px;padding:10px 12px;font-family:Arial,sans-serif;font-size:13px;color:#2A1F12;resize:vertical;outline:none}
+.note-textarea:focus{border-color:#B85C3C}
+
+.dmodal-footer{padding:14px 22px;background:#EDE4D8;border-top:1px solid rgba(42,31,18,.08);display:flex;align-items:center;gap:10px}
+.dmodal-footer-info{flex:1;font-size:11px;color:#7A6B55}
+.btn-save{background:#5D6B3E;color:#fff;border:none;border-radius:5px;padding:8px 18px;font-family:Arial,sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+.btn-save:hover{background:#4A5530}
+
+/* ══════════ NEW SET MODAL ══════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:10px;padding:24px;width:380px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.modal h3{color:#2A1F12;font-size:16px;margin-bottom:14px}
+.modal input{width:100%;background:#F4EFE6;border:1px solid rgba(42,31,18,.15);border-radius:5px;padding:9px 12px;color:#2A1F12;font-family:Arial,sans-serif;font-size:14px;outline:none;margin-bottom:14px}
+.modal input:focus{border-color:#B85C3C}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end}
+.btn-modal-cancel{background:transparent;border:1px solid rgba(42,31,18,.15);color:#5D3F26;border-radius:5px;padding:7px 14px;font-family:Arial,sans-serif;font-size:12px;cursor:pointer}
+.btn-modal-cancel:hover{background:rgba(42,31,18,.04)}
+.btn-modal-ok{background:#B85C3C;color:#fff;border:none;border-radius:5px;padding:7px 18px;font-family:Arial,sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+.btn-modal-ok:hover{background:#9A4A2E}
+
+/* ── Lightbox ── */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:500;display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+.lightbox-close{position:absolute;top:20px;right:25px;background:rgba(255,255,255,.1);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* ── Backup menu ── */
+.backup-menu{position:absolute;top:48px;right:0;background:#2A1F12;border:1px solid rgba(232,213,186,.2);border-radius:6px;padding:6px;z-index:200;min-width:200px;box-shadow:0 4px 16px rgba(0,0,0,.4);display:none}
+.backup-menu.open{display:block}
+.backup-item{display:flex;align-items:center;padding:8px 10px;border-radius:4px;cursor:pointer;font-size:12px;color:#E8D5BA;gap:9px;transition:background .12s}
+.backup-item:hover{background:rgba(232,213,186,.1)}
+
+/* ── Bottom panel ── */
+.bottom-panel{position:fixed;bottom:0;left:220px;right:0;background:#2A1F12;color:#E8D5BA;padding:12px 22px;display:flex;align-items:center;gap:14px;transform:translateY(100%);transition:transform .25s;border-top:2px solid #B85C3C;z-index:50}
+.bottom-panel.show{transform:translateY(0)}
+.bp-text{flex:1;font-size:13px}
+.bp-text strong{color:#fff;font-size:15px}
+.btn-bp-clear{background:transparent;border:1px solid rgba(232,213,186,.25);color:rgba(232,213,186,.6);border-radius:4px;padding:6px 12px;font-size:11px;cursor:pointer;font-family:Arial,sans-serif}
+.btn-bp-clear:hover{color:#E8D5BA}
+.btn-bp-enc{background:#B85C3C;color:#fff;border:none;border-radius:5px;padding:7px 18px;font-size:12px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif}
+.btn-bp-enc:hover{background:#9A4A2E}
+
+/* hidden */
+.hidden{display:none !important}
 </style>
 </head>
 <body>
 
-<!-- TOPBAR -->
-<div class="topbar">
-  <div class="topbar-brand">Cemil<span>efendi</span></div>
-  <div class="topbar-search">
-    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+<!-- ════════════ ANA SIDEBAR ════════════ -->
+<nav class="main-nav">
+  <div class="mn-brand">
+    <div>
+      <div class="mn-brand-mark">Cemil<span>efendi</span></div>
+      <div class="mn-brand-tag">Yönetim Paneli</div>
+    </div>
+  </div>
+
+  <div class="mn-section">Genel</div>
+  <a class="mn-item" data-page="dashboard" onclick="navTo('dashboard')">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+      <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
     </svg>
-    <input type="text" id="searchInput" placeholder="Ürün ara...">
+    <span class="mn-item-name">Dashboard</span>
+  </a>
+
+  <div class="mn-section">Ürünler</div>
+  <a class="mn-item" data-page="categories" onclick="navTo('categories')">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+    </svg>
+    <span class="mn-item-name">Kategoriler</span>
+    <span class="mn-item-badge" id="navCatCount">0</span>
+  </a>
+  <a class="mn-item" data-page="sets" onclick="navTo('sets')">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <rect x="2" y="7" width="20" height="14" rx="2"/>
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+    </svg>
+    <span class="mn-item-name">Setler</span>
+    <span class="mn-item-badge" id="navSetCount">0</span>
+  </a>
+  <a class="mn-item" data-page="bestsellers" onclick="navTo('bestsellers')">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </svg>
+    <span class="mn-item-name">En Çok Satanlar</span>
+    <span class="mn-item-badge" id="navBestCount">0</span>
+  </a>
+
+  <div class="mn-section">Tasarım</div>
+  <a class="mn-item" data-page="designs" onclick="navTo('designs')">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+    </svg>
+    <span class="mn-item-name">Tasarımlar</span>
+    <span class="mn-item-badge" id="navDesignCount">0</span>
+  </a>
+
+  <div class="mn-spacer"></div>
+  <div class="mn-footer">v1.0 · Tüm tasarımlar otomatik kaydedilir</div>
+</nav>
+
+<!-- ════════════ ANA İÇERİK ════════════ -->
+<main class="main">
+
+  <!-- ÜST TOPBAR -->
+  <div class="top">
+    <div>
+      <div class="top-title" id="topTitle">Dashboard</div>
+      <div class="top-sub" id="topSub">Genel bakış</div>
+    </div>
+    <div class="top-search">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Ürün ara...">
+    </div>
+    <div class="top-right">
+      <div class="top-stat"><strong id="statSelected">0</strong> seçili</div>
+      <div style="position:relative">
+        <button class="top-icon-btn" onclick="toggleBackupMenu()" title="Yedekle">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <div class="backup-menu" id="backupMenu">
+          <div class="backup-item" onclick="exportProject()">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Yedeği indir (JSON)
+          </div>
+          <div class="backup-item" onclick="importProject()">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Yedekten yükle
+          </div>
+          <div class="backup-item" onclick="clearAllData()" style="color:#ff7a7a;border-top:1px solid rgba(232,213,186,.1);margin-top:4px;padding-top:8px">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/></svg>
+            Tüm verileri sil
+          </div>
+        </div>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImportFile(event)">
+    </div>
   </div>
-  <div class="topbar-stats">
-    <div class="topbar-stat">
-      <strong id="statTotal">1119</strong> ürün
-    </div>
-    <div class="topbar-stat">
-      <strong id="statCats">27</strong> kategori
-    </div>
-    <div class="topbar-stat">
-      <strong id="statSelected">0</strong> seçili
-    </div>
-  </div>
-  <button class="btn-export" id="topExportBtn" onclick="exportSelected()" disabled>
-    ⬇ En Çok Satanları İndir
-  </button>
+
+  <!-- SAYFA İÇERİĞİ -->
+  <div class="page" id="page"></div>
+</main>
+
+<!-- ALT PANEL -->
+<div class="bottom-panel" id="bottomPanel">
+  <div class="bp-text"><strong id="bpCount">0</strong> ürün seçildi</div>
+  <button class="btn-bp-clear" onclick="clearAll()">Tümünü Temizle</button>
+  <button class="btn-bp-enc" onclick="navTo('bestsellers')">En Çok Satanlar Sayfasına Git</button>
 </div>
 
-<!-- LAYOUT -->
-<div class="layout">
-
-  <!-- SİDEBAR -->
-  <nav class="sidebar" id="sidebar">
-    <div class="sidebar-section">Kategoriler</div>
-  </nav>
-
-  <!-- İÇERİK -->
-  <div class="content">
-    <div class="content-header">
-      <div>
-        <div class="content-title" id="contentTitle">Kategori seçin</div>
-        <div class="content-sub" id="contentSub">Sol menüden bir kategori seçerek ürünleri listeleyin</div>
-      </div>
-      <div class="content-header-right">
-        <span class="selected-badge" id="selectedBadge">0 seçili</span>
-        <button class="btn-sel-all" id="selAllBtn" onclick="selectAllVisible()">Tümünü Seç</button>
-        <button class="btn-sel-all" onclick="clearAllVisible()">Seçimi Kaldır</button>
-      </div>
-    </div>
-
-    <div class="product-scroll" id="productScroll">
-      <div class="empty-state">
-        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/>
-          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-        </svg>
-        Sol menüden kategori seçin
-      </div>
+<!-- MODAL: YENİ SET -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3>Yeni Set Oluştur</h3>
+    <input type="text" id="setNameInput" placeholder="Set adı (örn: Saç Bakım Seti)" maxlength="40" onkeydown="if(event.key==='Enter') createSet()">
+    <div class="modal-btns">
+      <button class="btn-modal-cancel" onclick="closeModal()">İptal</button>
+      <button class="btn-modal-ok" onclick="createSet()">Oluştur</button>
     </div>
   </div>
 </div>
 
-<!-- SEÇİM PANELİ -->
-<div class="selection-panel" id="selectionPanel">
-  <div class="selection-panel-text">
-    <strong id="panelCount">0</strong> ürün seçildi — En çok satanlar listesi hazır
+<!-- TASARIM MODAL -->
+<div class="dmodal-overlay" id="dmodalOverlay" onclick="closeDesignModal(event)">
+  <div class="dmodal" onclick="event.stopPropagation()">
+    <div class="dmodal-hdr">
+      <div class="dmodal-hdr-info">
+        <h2 id="dmodalTitle">Ürün Tasarımları</h2>
+        <p id="dmodalSubtitle"></p>
+      </div>
+      <button class="dmodal-close" onclick="closeDesignModal()">×</button>
+    </div>
+    <div class="dmodal-body">
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('designFile').click()">
+        <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <div class="upload-zone-title">Görsel yüklemek için tıkla veya sürükle bırak</div>
+        <div class="upload-zone-sub">JPG, PNG, WEBP · Çoklu dosya seçebilirsin</div>
+        <input type="file" id="designFile" accept="image/*" multiple style="display:none" onchange="handleDesignUpload(event)">
+      </div>
+      <div class="design-grid-modal" id="designGrid"></div>
+      <div class="note-section">
+        <label class="note-label">Açıklama / Notlar</label>
+        <textarea class="note-textarea" id="noteTextarea" placeholder="Bu ürünün tasarımı, hedef kitle, ambalaj fikirleri, renk tercihleri..."></textarea>
+      </div>
+    </div>
+    <div class="dmodal-footer">
+      <span class="dmodal-footer-info" id="dmodalSaveStatus">Otomatik kaydedilir</span>
+      <button class="btn-save" onclick="saveDesignChanges()">Kaydet & Kapat</button>
+    </div>
   </div>
-  <button class="btn-clear" onclick="clearAll()">Tümünü Temizle</button>
-  <button class="btn-export-panel" onclick="exportSelected()">⬇ CSV İndir</button>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightboxImg" src="" alt="">
 </div>
 
 <script>
-// ════════════════════════════════════════════════════════════
-// VERİ
-// ════════════════════════════════════════════════════════════
 const data = [
   { id:"yag-20", name:"20 ml Bitkisel Yağlar", meta:"12'li koli · 20 ml", products:[
     {n:"Acı Badem Yağı",p:120,t:"Soğuk pres"},{n:"Adaçayı Yağı",p:160,t:"Uçucu"},
@@ -1034,120 +1031,538 @@ const data = [
   ]}
 ];
 
-// ════════════════════════════════════════════════════════════
-// STATE
-// ════════════════════════════════════════════════════════════
-const selected = new Set(); // "catId::ürün adı"
+// ════════════ STATE ════════════
+const selected = new Set();
+const sets = {};
+const designs = {};
+let setIdCounter = 1;
 let activeCatId = null;
+let activeSetId = null;
+let currentPage = 'dashboard';
+let currentDesignKey = null;
+let db = null;
 
-// ════════════════════════════════════════════════════════════
-// SIDEBAR RENDER
-// ════════════════════════════════════════════════════════════
-function renderSidebar() {
-  const sidebar = document.getElementById('sidebar');
-  const totalProds = data.reduce((s, c) => s + c.products.length, 0);
-  document.getElementById('statTotal').textContent = totalProds;
-  document.getElementById('statCats').textContent = data.length;
+// ════════════ INDEXEDDB ════════════
+function initDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('cemilefendiDesigns', 1);
+    req.onerror = () => reject(req.error);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('designs')) d.createObjectStore('designs', { keyPath: 'key' });
+    };
+    req.onsuccess = () => { db = req.result; resolve(db); };
+  });
+}
+function dbSave(key, design) {
+  if (!db) return;
+  db.transaction('designs', 'readwrite').objectStore('designs').put({ key, ...design });
+}
+function dbDelete(key) {
+  if (!db) return;
+  db.transaction('designs', 'readwrite').objectStore('designs').delete(key);
+}
+function dbLoadAll() {
+  return new Promise(resolve => {
+    if (!db) { resolve([]); return; }
+    const req = db.transaction('designs', 'readonly').objectStore('designs').getAll();
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => resolve([]);
+  });
+}
+function dbClear() {
+  return new Promise(resolve => {
+    if (!db) { resolve(); return; }
+    const req = db.transaction('designs', 'readwrite').objectStore('designs').clear();
+    req.onsuccess = () => resolve();
+    req.onerror = () => resolve();
+  });
+}
 
-  let html = '<div class="sidebar-section">Kategoriler</div>';
-  data.forEach(cat => {
-    const catSel = cat.products.filter(p => selected.has(cat.id + '::' + p.n)).length;
-    html += `<button class="cat-btn" data-id="${cat.id}" onclick="selectCategory('${cat.id}')">
-      <span class="cat-name">${cat.name}</span>
-      ${catSel > 0 ? `<span class="cat-sel">✓${catSel}</span>` : ''}
-      <span class="cat-count">${cat.products.length}</span>
+// ════════════ NAVIGATION ════════════
+function navTo(page, opts) {
+  currentPage = page;
+  // Page padding'i sıfırla — kategoriler kendi class'ını ekleyecek
+  document.getElementById('page').classList.remove('no-padding');
+  // Sidebar active
+  document.querySelectorAll('.mn-item').forEach(it => {
+    it.classList.toggle('active', it.dataset.page === page);
+  });
+  // Topbar
+  const titles = {
+    dashboard: ['Dashboard', 'Genel bakış'],
+    categories: ['Kategoriler', 'Tüm kategorileri ve ürünleri yönet'],
+    sets: ['Setler', 'Ürünleri gruplandır ve set oluştur'],
+    bestsellers: ['En Çok Satanlar', 'Seçili ürünler — başarı listesi'],
+    designs: ['Tasarımlar', 'Tasarım yüklenmiş tüm ürünler']
+  };
+  document.getElementById('topTitle').textContent = titles[page][0];
+  document.getElementById('topSub').textContent = titles[page][1];
+  // Search visibility
+  document.getElementById('searchInput').style.display = (page==='categories'||page==='designs') ? '' : 'none';
+  document.getElementById('searchInput').value = '';
+  // Render
+  if (page === 'dashboard') renderDashboard();
+  else if (page === 'categories') renderCategoriesPage(opts && opts.catId);
+  else if (page === 'sets') renderSetsPage(opts && opts.setId);
+  else if (page === 'bestsellers') renderBestsellersPage();
+  else if (page === 'designs') renderDesignsPage();
+  updateAllBadges();
+}
+
+// ════════════ DASHBOARD ════════════
+function renderDashboard() {
+  const totalProducts = data.reduce((s,c)=>s+c.products.length, 0);
+  const designCount = Object.keys(designs).length;
+  const setCount = Object.keys(sets).length;
+  const selCount = selected.size;
+
+  let html = `
+    <div class="welcome">
+      <h1>Hoş geldiniz</h1>
+      <p>Cemilefendi ürün katalog ve tasarım yönetim paneli</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card sc-products" onclick="navTo('categories')">
+        <div class="stat-card-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div class="stat-card-num">${totalProducts.toLocaleString('tr-TR')}</div>
+        <div class="stat-card-label">Toplam Ürün</div>
+      </div>
+      <div class="stat-card sc-cats" onclick="navTo('categories')">
+        <div class="stat-card-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="stat-card-num">${data.length}</div>
+        <div class="stat-card-label">Kategori</div>
+      </div>
+      <div class="stat-card sc-sets" onclick="navTo('sets')">
+        <div class="stat-card-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <div class="stat-card-num">${setCount}</div>
+        <div class="stat-card-label">Set</div>
+      </div>
+      <div class="stat-card sc-designs" onclick="navTo('designs')">
+        <div class="stat-card-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
+        <div class="stat-card-num">${designCount}</div>
+        <div class="stat-card-label">Tasarım</div>
+      </div>
+      <div class="stat-card sc-selected" onclick="navTo('bestsellers')">
+        <div class="stat-card-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="stat-card-num">${selCount}</div>
+        <div class="stat-card-label">En Çok Satan Seçimi</div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-panel">
+        <div class="dash-panel-hdr">
+          <h3>Hızlı Erişim — Kategoriler</h3>
+          <span class="section-action" onclick="navTo('categories')">Tümünü gör →</span>
+        </div>
+        <div class="quick-cats">`;
+
+  // İlk 8 kategori
+  data.slice(0, 8).forEach(cat => {
+    html += `<button class="quick-cat-btn" onclick="navTo('categories', {catId: '${cat.id}'})">
+      <div class="qc-name">${cat.name}</div>
+      <div class="qc-count">${cat.products.length} ürün</div>
     </button>`;
   });
-  sidebar.innerHTML = html;
+
+  html += `</div></div>
+
+      <div class="dash-panel">
+        <div class="dash-panel-hdr">
+          <h3>Setlerim</h3>
+          <span class="section-action" onclick="navTo('sets')">Tümünü gör →</span>
+        </div>`;
+
+  if (setCount === 0) {
+    html += `<div class="dash-panel-empty">Henüz set oluşturmadınız.<br>Setler sayfasından başlayabilirsiniz.</div>`;
+  } else {
+    html += `<div class="set-list-mini">`;
+    Object.entries(sets).slice(0, 6).forEach(([sid, s]) => {
+      html += `<div class="set-list-mini-item" onclick="navTo('sets', {setId: '${sid}'})">
+        <div class="slm-icon">📦</div>
+        <div class="slm-info">
+          <div class="slm-name">${escapeHtml(s.name)}</div>
+          <div class="slm-count">${s.items.size} ürün</div>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+  html += `</div></div>`;
+
+  // Tasarım önizleme
+  if (designCount > 0) {
+    html += `<div class="section-title">
+      <span>Son Tasarımlar</span>
+      <div class="section-title-line"></div>
+      <span class="section-action" onclick="navTo('designs')">Tümünü gör →</span>
+    </div>`;
+    html += `<div class="designs-grid">`;
+    let n = 0;
+    for (const [key, d] of Object.entries(designs)) {
+      if (n >= 6) break;
+      const [catId, ...np] = key.split('::');
+      const pname = np.join('::');
+      const cat = data.find(c=>c.id===catId);
+      if (!cat) continue;
+      const thumb = (d.images && d.images[0]) ? d.images[0].dataUrl : null;
+      html += `<div class="design-prod-card" onclick="openDesignModal('${key}')">
+        <div class="dpc-thumb">
+          ${thumb ? `<img src="${thumb}" alt="">` : '<svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>'}
+          ${d.images && d.images.length > 0 ? `<div class="dpc-count-badge">${d.images.length} görsel</div>` : ''}
+        </div>
+        <div class="dpc-info">
+          <div class="dpc-name">${escapeHtml(pname)}</div>
+          <div class="dpc-cat">${cat.name}</div>
+        </div>
+      </div>`;
+      n++;
+    }
+    html += `</div>`;
+  }
+
+  document.getElementById('page').innerHTML = html;
 }
 
-// ════════════════════════════════════════════════════════════
-// KATEGORİ SEÇ
-// ════════════════════════════════════════════════════════════
-function selectCategory(id) {
-  activeCatId = id;
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-  const btn = document.querySelector(`.cat-btn[data-id="${id}"]`);
-  if (btn) btn.classList.add('active');
-  renderProducts();
+// ════════════ KATEGORILER SAYFASI ════════════
+function renderCategoriesPage(catId) {
+  if (catId) activeCatId = catId;
+  if (!activeCatId) activeCatId = data[0].id;
+
+  let html = `<div class="cat-layout">
+    <aside class="cat-list">
+      <div class="cat-list-section">Kategoriler</div>`;
+
+  data.forEach(cat => {
+    const catSel = cat.products.filter(p => selected.has(cat.id+'::'+p.n)).length;
+    const catDesigns = cat.products.filter(p => designs[cat.id+'::'+p.n]).length;
+    const isAct = activeCatId === cat.id;
+    html += `<button class="cat-list-btn${isAct?' active':''}" onclick="selectCatInPage('${cat.id}')">
+      <span class="clb-name">${cat.name}</span>
+      ${catSel > 0 ? `<span class="clb-sel">✓${catSel}</span>` : ''}
+      ${catDesigns > 0 ? `<span class="clb-design" title="${catDesigns} tasarım">🎨${catDesigns}</span>` : ''}
+      <span class="clb-count">${cat.products.length}</span>
+    </button>`;
+  });
+
+  html += `</aside>
+    <div class="cat-content" id="catContent"></div>
+  </div>`;
+
+  document.getElementById('page').innerHTML = html;
+  document.getElementById('page').classList.add('no-padding');
+  renderCatContent();
 }
 
-// ════════════════════════════════════════════════════════════
-// ÜRÜN LİSTESİ RENDER
-// ════════════════════════════════════════════════════════════
-function renderProducts() {
-  const cat = data.find(c => c.id === activeCatId);
+function selectCatInPage(catId) {
+  activeCatId = catId;
+  document.querySelectorAll('.cat-list-btn').forEach(b => {
+    b.classList.toggle('active', b.querySelector('.clb-name').textContent === data.find(c=>c.id===catId).name);
+  });
+  renderCatContent();
+}
+
+function renderCatContent() {
+  const cat = data.find(c=>c.id===activeCatId);
   if (!cat) return;
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
 
-  const query = document.getElementById('searchInput').value.toLowerCase().trim();
-
-  document.getElementById('contentTitle').textContent = cat.name;
-  document.getElementById('contentSub').textContent = `${cat.products.length} ürün · ${cat.meta}`;
-
-  let rows = '';
-  let visibleCount = 0;
+  let rows = '', vis = 0;
   cat.products.forEach(p => {
-    const key = cat.id + '::' + p.n;
+    const key = cat.id+'::'+p.n;
     const isSel = selected.has(key);
-    const matchesQuery = !query || p.n.toLowerCase().includes(query) || (p.t && p.t.toLowerCase().includes(query));
-    const hidden = !matchesQuery ? 'hidden' : '';
-    if (matchesQuery) visibleCount++;
+    const match = !q || p.n.toLowerCase().includes(q) || (p.t && p.t.toLowerCase().includes(q));
+    if (!match) return;
+    vis++;
+    const inSets = Object.entries(sets).filter(([sid,s])=>s.items.has(key)).map(([,s])=>s.name);
+    const dot = inSets.length>0 ? `<span class="in-set-dot" title="${inSets.join(', ')}"></span>` : '';
+    const d = designs[key];
+    const imgN = d && d.images ? d.images.length : 0;
+    const hasNote = d && d.note && d.note.trim();
+    const designBtn = (imgN > 0 || hasNote)
+      ? `<button class="btn-design has-design" onclick="event.stopPropagation();openDesignModal('${key}')" title="${imgN} görsel${hasNote?' + not':''}">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          ${imgN > 0 ? imgN : '📝'}
+        </button>`
+      : `<button class="btn-design" onclick="event.stopPropagation();openDesignModal('${key}')">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Tasarım
+        </button>`;
 
-    const tagCls = getTagClass(p.t);
-    const tag = p.t ? `<span class="tag ${tagCls}">${p.t}</span>` : '';
-    const priceStr = p.p > 0 ? `₺${p.p.toLocaleString('tr-TR')}` : '—';
-
-    rows += `<tr class="${isSel ? 'selected' : ''} ${hidden}" onclick="toggleRow('${key}', this)">
-      <td><input type="checkbox" class="cb" ${isSel ? 'checked' : ''} onclick="event.stopPropagation(); toggleRow('${key}', this.closest('tr'))"></td>
-      <td>${p.n}</td>
-      <td>${tag}</td>
-      <td class="price-cell">${priceStr}</td>
-      <td style="font-size:11px;color:#9A8870;">${cat.meta}</td>
+    rows += `<tr class="${isSel?'selected':''}" onclick="toggleRow('${key}',this)">
+      <td><input type="checkbox" class="cb" ${isSel?'checked':''} onclick="event.stopPropagation();toggleRow('${key}',this.closest('tr'))"></td>
+      <td>${escapeHtml(p.n)}${dot}</td>
+      <td>${p.t ? `<span class="tag ${tagCls(p.t)}">${p.t}</span>` : ''}</td>
+      <td class="price-cell">${p.p > 0 ? '₺'+p.p.toLocaleString('tr-TR') : '—'}</td>
+      <td>${designBtn}</td>
+      <td style="font-size:11px;color:#9A8870">${cat.meta}</td>
     </tr>`;
   });
 
-  if (visibleCount === 0) {
-    document.getElementById('productScroll').innerHTML = `<div class="empty-state">
-      <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-      </svg>
-      "${query}" için sonuç bulunamadı
+  const html = `
+    <div class="cat-content-hdr">
+      <div class="cc-info">
+        <h2>${cat.name}</h2>
+        <p>${cat.products.length} ürün · ${cat.meta}</p>
+      </div>
+      <div class="cc-actions">
+        <span class="sel-badge${selected.size>0?' show':''}" id="selBadge">${selected.size} seçili</span>
+        <div class="add-set-wrap">
+          <button class="btn-sm green" onclick="toggleSetDropdown()">
+            <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:3px"><path d="M12 5v14M5 12h14"/></svg>
+            Sete Ekle
+          </button>
+          <div class="add-set-dropdown" id="addSetDropdown">
+            <div class="asd-title">Hangi sete eklensin?</div>
+            <div id="setOptList"></div>
+          </div>
+        </div>
+        <button class="btn-sm" onclick="selectAllVisible()">Tümünü Seç</button>
+        <button class="btn-sm" onclick="clearCatVisible()">Seçimi Kaldır</button>
+      </div>
+    </div>
+    <div class="prod-scroll">
+      ${vis === 0
+        ? `<div class="empty-page" style="padding:40px 20px"><div class="empty-page-sub">Sonuç bulunamadı</div></div>`
+        : `<table>
+          <thead><tr>
+            <th></th><th>Ürün Adı</th><th>Tip</th><th>Fiyat</th><th style="width:110px">Tasarım</th><th>Ambalaj</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`
+      }
     </div>`;
+  document.getElementById('catContent').innerHTML = html;
+}
+
+// ════════════ SETLER SAYFASI ════════════
+function renderSetsPage(setId) {
+
+  if (setId && sets[setId]) {
+    renderSingleSetView(setId);
     return;
   }
 
-  document.getElementById('productScroll').innerHTML = `
-    <table>
-      <thead>
-        <tr>
-          <th></th>
-          <th>Ürün Adı</th>
-          <th>Tip</th>
-          <th>Toptan Fiyat</th>
-          <th>Ambalaj</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>`;
+  const setEntries = Object.entries(sets);
+  let html = `<div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+    <div style="flex:1">
+      <div style="font-size:13px;color:#7A6B55">${setEntries.length} set · ${setEntries.reduce((s,[,v])=>s+v.items.size,0)} toplam ürün</div>
+    </div>
+    <button class="btn-sm primary" onclick="openNewSetModal()">+ Yeni Set Oluştur</button>
+  </div>`;
 
-  updateUI();
+  if (setEntries.length === 0) {
+    html += `<div class="empty-page">
+      <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <div class="empty-page-title">Henüz set yok</div>
+      <div class="empty-page-sub">Setler ile ürünleri gruplandırabilirsiniz — saç bakım seti, hediye paketi gibi. Kategoriler sayfasında ürün seçip "Sete Ekle" ile yeni set oluşturabilirsiniz.</div>
+      <button class="btn-sm primary" onclick="openNewSetModal()">+ İlk Setini Oluştur</button>
+    </div>`;
+  } else {
+    html += `<div class="sets-grid">`;
+    setEntries.forEach(([sid, s]) => {
+      const items = Array.from(s.items).slice(0, 4);
+      const itemNames = items.map(k => k.split('::').slice(1).join('::')).map(n => n.length > 22 ? n.slice(0, 22)+'…' : n);
+      const more = s.items.size - items.length;
+      html += `<div class="set-card" onclick="navTo('sets', {setId: '${sid}'})">
+        <div class="set-card-actions">
+          <button class="set-card-act-btn" onclick="event.stopPropagation();exportSet('${sid}')" title="CSV indir">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button class="set-card-act-btn del" onclick="event.stopPropagation();deleteSet('${sid}')" title="Sil">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/></svg>
+          </button>
+        </div>
+        <div class="set-card-hdr">
+          <div class="set-card-icon">📦</div>
+          <div style="flex:1;min-width:0">
+            <div class="set-card-name">${escapeHtml(s.name)}</div>
+            <div class="set-card-count">${s.items.size} ürün</div>
+          </div>
+        </div>
+        <div class="set-card-thumbs">
+          ${itemNames.map(n => `<span class="set-card-thumb">${escapeHtml(n)}</span>`).join('')}
+          ${more > 0 ? `<span class="set-card-thumb-more">+${more}</span>` : ''}
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  document.getElementById('page').innerHTML = html;
 }
 
-function getTagClass(t) {
-  if (!t) return '';
-  const l = t.toLowerCase();
-  if (l.includes('esans') || l.includes('aroma')) return 'esans';
-  if (l.includes('dökme')) return 'dokme';
-  if (l.includes('orika')) return 'orika';
-  if (l.includes('baharat')) return 'baharat';
-  if (l.includes('çocuk') || l.includes('kids') || l.includes('bebek')) return 'cocuk';
-  if (l.includes('karışım')) return 'karısım';
-  return '';
+function renderSingleSetView(sid) {
+  const s = sets[sid];
+  if (!s) { renderSetsPage(); return; }
+
+  let html = `<div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+    <button class="btn-sm" onclick="navTo('sets')">← Tüm Setler</button>
+    <div style="flex:1">
+      <div style="font-size:18px;font-weight:700;color:#2A1F12;display:flex;align-items:center;gap:8px">📦 ${escapeHtml(s.name)}</div>
+      <div style="font-size:12px;color:#7A6B55;margin-top:2px">${s.items.size} ürün</div>
+    </div>
+    <button class="btn-sm primary" onclick="exportSet('${sid}')">⬇ CSV İndir</button>
+    <button class="btn-sm" style="color:#c0392b;border-color:rgba(192,57,43,.3)" onclick="deleteSet('${sid}')">Seti Sil</button>
+  </div>`;
+
+  if (s.items.size === 0) {
+    html += `<div class="empty-page">
+      <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <div class="empty-page-title">Bu set boş</div>
+      <div class="empty-page-sub">Kategoriler sayfasından ürün seçip bu sete ekleyebilirsiniz.</div>
+      <button class="btn-sm primary" onclick="navTo('categories')">Kategorilere Git</button>
+    </div>`;
+  } else {
+    const grouped = {};
+    s.items.forEach(key => {
+      const [catId, ...np] = key.split('::');
+      const pname = np.join('::');
+      const cat = data.find(c=>c.id===catId);
+      if (!cat) return;
+      const prod = cat.products.find(p=>p.n===pname);
+      if (!prod) return;
+      if (!grouped[cat.name]) grouped[cat.name] = [];
+      grouped[cat.name].push({...prod, key, catMeta: cat.meta});
+    });
+
+    let rows = '';
+    Object.entries(grouped).forEach(([catName, prods]) => {
+      rows += `<tr style="background:#F4EFE6"><td colspan="6" style="padding:8px 14px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7A6B55">${escapeHtml(catName)}</td></tr>`;
+      prods.forEach(p => {
+        const d = designs[p.key];
+        const imgN = d && d.images ? d.images.length : 0;
+        const hasNote = d && d.note && d.note.trim();
+        const dBtn = (imgN > 0 || hasNote)
+          ? `<button class="btn-design has-design" onclick="openDesignModal('${p.key}')">${imgN > 0 ? imgN : '📝'}</button>`
+          : `<button class="btn-design" onclick="openDesignModal('${p.key}')">Tasarım</button>`;
+        rows += `<tr>
+          <td style="text-align:center"><button onclick="removeFromSet('${sid}','${p.key}')" style="background:none;border:none;cursor:pointer;color:#c0392b;font-size:16px" title="Setten çıkar">×</button></td>
+          <td>${escapeHtml(p.n)}</td>
+          <td>${p.t ? `<span class="tag ${tagCls(p.t)}">${p.t}</span>` : ''}</td>
+          <td class="price-cell">${p.p > 0 ? '₺'+p.p.toLocaleString('tr-TR') : '—'}</td>
+          <td>${dBtn}</td>
+          <td style="font-size:11px;color:#9A8870">${p.catMeta}</td>
+        </tr>`;
+      });
+    });
+
+    html += `<div style="background:#fff;border-radius:10px;overflow:hidden;border:1px solid rgba(42,31,18,.06)">
+      <table>
+        <thead><tr><th style="width:44px"></th><th>Ürün Adı</th><th>Tip</th><th>Fiyat</th><th style="width:110px">Tasarım</th><th>Ambalaj</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  }
+
+  document.getElementById('page').innerHTML = html;
 }
 
-// ════════════════════════════════════════════════════════════
-// CHECKBOX TOGGLE
-// ════════════════════════════════════════════════════════════
+// ════════════ EN ÇOK SATANLAR SAYFASI ════════════
+function renderBestsellersPage() {
+  let html = `<div class="enc-summary">
+    <div class="enc-icon">⭐</div>
+    <div class="enc-info">
+      <h2>En Çok Satanlar Listesi</h2>
+      <p>${selected.size} ürün seçili — bu listeyi CSV olarak indirebilirsiniz</p>
+    </div>
+    <div class="enc-actions">
+      <button class="btn-sm" onclick="clearAll()" ${selected.size===0?'disabled':''}>Tümünü Temizle</button>
+      <button class="btn-sm primary" onclick="exportBestsellers()" ${selected.size===0?'disabled':''}>⬇ CSV İndir</button>
+    </div>
+  </div>`;
+
+  if (selected.size === 0) {
+    html += `<div class="empty-page">
+      <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <div class="empty-page-title">Henüz seçili ürün yok</div>
+      <div class="empty-page-sub">Kategoriler sayfasındaki ürünlerin yanındaki kutucukları işaretleyerek bu listeye ekleyebilirsiniz.</div>
+      <button class="btn-sm primary" onclick="navTo('categories')">Kategorilere Git</button>
+    </div>`;
+  } else {
+    const grouped = {};
+    selected.forEach(key => {
+      const [catId, ...np] = key.split('::');
+      const pname = np.join('::');
+      const cat = data.find(c=>c.id===catId);
+      if (!cat) return;
+      const prod = cat.products.find(p=>p.n===pname);
+      if (!prod) return;
+      if (!grouped[cat.name]) grouped[cat.name] = [];
+      grouped[cat.name].push({...prod, key, catMeta: cat.meta});
+    });
+
+    let rows = '';
+    Object.entries(grouped).forEach(([catName, prods]) => {
+      rows += `<tr style="background:#F4EFE6"><td colspan="5" style="padding:8px 14px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7A6B55">${escapeHtml(catName)}</td></tr>`;
+      prods.forEach(p => {
+        rows += `<tr>
+          <td style="text-align:center"><button onclick="toggleSelection('${p.key}')" style="background:none;border:none;cursor:pointer;color:#c0392b;font-size:16px" title="Listeden çıkar">×</button></td>
+          <td>${escapeHtml(p.n)}</td>
+          <td>${p.t ? `<span class="tag ${tagCls(p.t)}">${p.t}</span>` : ''}</td>
+          <td class="price-cell">${p.p > 0 ? '₺'+p.p.toLocaleString('tr-TR') : '—'}</td>
+          <td style="font-size:11px;color:#9A8870">${p.catMeta}</td>
+        </tr>`;
+      });
+    });
+
+    html += `<div style="background:#fff;border-radius:10px;overflow:hidden;border:1px solid rgba(42,31,18,.06)">
+      <table>
+        <thead><tr><th style="width:44px"></th><th>Ürün Adı</th><th>Tip</th><th>Fiyat</th><th>Ambalaj</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  }
+
+  document.getElementById('page').innerHTML = html;
+}
+
+// ════════════ TASARIMLAR SAYFASI ════════════
+function renderDesignsPage() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const designEntries = Object.entries(designs);
+
+  let html = `<div style="margin-bottom:18px;font-size:13px;color:#7A6B55">
+    ${designEntries.length} ürünün tasarımı yüklendi · Aramak için üst kutuyu kullanın
+  </div>`;
+
+  if (designEntries.length === 0) {
+    html += `<div class="empty-page">
+      <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+      <div class="empty-page-title">Henüz tasarım yüklenmedi</div>
+      <div class="empty-page-sub">Kategoriler sayfasında ürünlerin yanındaki "Tasarım" butonuna tıklayarak görsel ve açıklama ekleyebilirsiniz.</div>
+      <button class="btn-sm primary" onclick="navTo('categories')">Kategorilere Git</button>
+    </div>`;
+  } else {
+    html += `<div class="designs-grid">`;
+    designEntries.forEach(([key, d]) => {
+      const [catId, ...np] = key.split('::');
+      const pname = np.join('::');
+      const cat = data.find(c=>c.id===catId);
+      if (!cat) return;
+      if (q && !pname.toLowerCase().includes(q) && !cat.name.toLowerCase().includes(q)) return;
+      const thumb = d.images && d.images[0] ? d.images[0].dataUrl : null;
+      const imgN = d.images ? d.images.length : 0;
+      html += `<div class="design-prod-card" onclick="openDesignModal('${key}')">
+        <div class="dpc-thumb">
+          ${thumb ? `<img src="${thumb}" alt="">` : '<svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>'}
+          ${imgN > 0 ? `<div class="dpc-count-badge">${imgN} görsel</div>` : ''}
+        </div>
+        <div class="dpc-info">
+          <div class="dpc-name">${escapeHtml(pname)}</div>
+          <div class="dpc-cat">${cat.name}${d.note && d.note.trim() ? ' · 📝 not var' : ''}</div>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  document.getElementById('page').innerHTML = html;
+}
+
+// ════════════ ROW SELECTION ════════════
 function toggleRow(key, row) {
   if (selected.has(key)) {
     selected.delete(key);
@@ -1158,130 +1573,417 @@ function toggleRow(key, row) {
     row.classList.add('selected');
     row.querySelector('.cb').checked = true;
   }
-  updateUI();
-  updateSidebarBadge();
+  updateAllBadges();
+}
+
+function toggleSelection(key) {
+  if (selected.has(key)) selected.delete(key);
+  else selected.add(key);
+  if (currentPage === 'bestsellers') renderBestsellersPage();
+  else if (currentPage === 'categories') renderCatContent();
+  updateAllBadges();
 }
 
 function selectAllVisible() {
-  const cat = data.find(c => c.id === activeCatId);
+  const cat = data.find(c=>c.id===activeCatId);
   if (!cat) return;
-  const query = document.getElementById('searchInput').value.toLowerCase().trim();
-  cat.products.forEach(p => {
-    if (!query || p.n.toLowerCase().includes(query)) {
-      selected.add(cat.id + '::' + p.n);
-    }
-  });
-  renderProducts();
-  updateSidebarBadge();
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  cat.products.forEach(p => { if (!q || p.n.toLowerCase().includes(q)) selected.add(cat.id+'::'+p.n); });
+  renderCatContent();
+  updateAllBadges();
 }
-
-function clearAllVisible() {
-  const cat = data.find(c => c.id === activeCatId);
+function clearCatVisible() {
+  const cat = data.find(c=>c.id===activeCatId);
   if (!cat) return;
-  cat.products.forEach(p => selected.delete(cat.id + '::' + p.n));
-  renderProducts();
-  updateSidebarBadge();
+  cat.products.forEach(p => selected.delete(cat.id+'::'+p.n));
+  renderCatContent();
+  updateAllBadges();
 }
-
 function clearAll() {
   selected.clear();
-  renderProducts();
-  renderSidebar();
-  if (activeCatId) {
-    const btn = document.querySelector(`.cat-btn[data-id="${activeCatId}"]`);
-    if (btn) btn.classList.add('active');
+  if (currentPage === 'bestsellers') renderBestsellersPage();
+  else if (currentPage === 'categories') renderCatContent();
+  updateAllBadges();
+}
+
+// ════════════ SET YÖNETİMİ ════════════
+function openNewSetModal() {
+  document.getElementById('modalOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('setNameInput').focus(),50);
+}
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.getElementById('setNameInput').value = '';
+}
+function createSet() {
+  const input = document.getElementById('setNameInput');
+  const name = input.value.trim();
+  if (!name) { input.focus(); return; }
+  const sid = 'set_' + (setIdCounter++);
+  sets[sid] = { name, items: new Set() };
+  document.getElementById('modalOverlay').classList.remove('open');
+  input.value = '';
+  if (currentPage === 'sets') renderSetsPage();
+  else if (currentPage === 'categories') renderSetDropdown();
+  updateAllBadges();
+}
+function deleteSet(sid) {
+  if (!confirm(`"${sets[sid].name}" setini silmek istiyor musunuz?`)) return;
+  delete sets[sid];
+  if (currentPage === 'sets') renderSetsPage();
+  updateAllBadges();
+}
+function removeFromSet(sid, key) {
+  sets[sid].items.delete(key);
+  renderSingleSetView(sid);
+  updateAllBadges();
+}
+
+function toggleSetDropdown() {
+  const dd = document.getElementById('addSetDropdown');
+  if (!dd) return;
+  renderSetDropdown();
+  dd.classList.toggle('open');
+}
+function renderSetDropdown() {
+  const optList = document.getElementById('setOptList');
+  if (!optList) return;
+  const noSel = selected.size === 0;
+  const setEntries = Object.entries(sets);
+  if (noSel) {
+    optList.innerHTML = `<div style="padding:6px 8px 8px;font-size:12px;color:rgba(232,213,186,.5);font-style:italic">Önce kategoriden ürün seçin.</div>`;
+    return;
   }
-  updateUI();
-}
-
-// ════════════════════════════════════════════════════════════
-// UI GÜNCELLE
-// ════════════════════════════════════════════════════════════
-function updateUI() {
-  const count = selected.size;
-  document.getElementById('statSelected').textContent = count;
-  document.getElementById('panelCount').textContent = count;
-  document.getElementById('topExportBtn').disabled = count === 0;
-
-  const badge = document.getElementById('selectedBadge');
-  if (count > 0) {
-    badge.textContent = count + ' seçili';
-    badge.classList.add('show');
-  } else {
-    badge.classList.remove('show');
+  if (setEntries.length === 0) {
+    optList.innerHTML = `<div style="padding:6px 8px 4px;font-size:11px;color:rgba(232,213,186,.4)">${selected.size} seçili — set yok</div>
+      <div class="add-set-opt" onclick="openNewSetModalAndAdd()" style="color:#B85C3C">+ Yeni set oluştur</div>`;
+    return;
   }
-
-  const panel = document.getElementById('selectionPanel');
-  if (count > 0) panel.classList.add('show');
-  else panel.classList.remove('show');
+  optList.innerHTML = `<div style="padding:4px 8px 6px;font-size:11px;color:rgba(232,213,186,.45)">${selected.size} ürün seçili</div>` +
+    setEntries.map(([sid,s])=>`<div class="add-set-opt" onclick="addSelectedToSet('${sid}')">📦 ${escapeHtml(s.name)} <span class="asc">${s.items.size} ürün</span></div>`).join('') +
+    `<div class="add-set-opt" onclick="openNewSetModalAndAdd()" style="border-top:1px solid rgba(232,213,186,.1);margin-top:4px;padding-top:8px;color:rgba(184,92,60,.9)">+ Yeni set oluştur</div>`;
 }
-
-function updateSidebarBadge() {
-  document.querySelectorAll('.cat-btn').forEach(btn => {
-    const id = btn.dataset.id;
-    const cat = data.find(c => c.id === id);
-    if (!cat) return;
-    const catSel = cat.products.filter(p => selected.has(id + '::' + p.n)).length;
-    let selSpan = btn.querySelector('.cat-sel');
-    if (catSel > 0) {
-      if (!selSpan) {
-        selSpan = document.createElement('span');
-        selSpan.className = 'cat-sel';
-        btn.insertBefore(selSpan, btn.querySelector('.cat-count'));
-      }
-      selSpan.textContent = '✓' + catSel;
-    } else if (selSpan) {
-      selSpan.remove();
-    }
-  });
-}
-
-// ════════════════════════════════════════════════════════════
-// EXPORT
-// ════════════════════════════════════════════════════════════
-function exportSelected() {
+function addSelectedToSet(sid) {
   if (selected.size === 0) return;
-
-  // Seçili ürünleri çıkar
-  const rows = [];
-  data.forEach(cat => {
-    cat.products.forEach(p => {
-      const key = cat.id + '::' + p.n;
-      if (selected.has(key)) {
-        rows.push({ kategori: cat.name, urun: p.n, tip: p.t, fiyat: p.p, ambalaj: cat.meta });
-      }
-    });
-  });
-
-  // CSV oluştur
-  const header = 'Kategori;Ürün Adı;Tip;Toptan Fiyat (TL);Ambalaj\n';
-  const body = rows.map(r =>
-    [r.kategori, r.urun, r.tip, r.fiyat > 0 ? r.fiyat : 'Fiyat alınız', r.ambalaj]
-      .map(c => String(c).includes(';') ? `"${c}"` : c)
-      .join(';')
-  ).join('\n');
-
-  const bom = '\ufeff';
-  const blob = new Blob([bom + header + body], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'cemilefendi_en_cok_satanlar.csv';
-  a.click();
-  URL.revokeObjectURL(url);
+  selected.forEach(k => sets[sid].items.add(k));
+  document.getElementById('addSetDropdown').classList.remove('open');
+  alert(`${selected.size} ürün "${sets[sid].name}" setine eklendi!`);
+  if (currentPage === 'categories') renderCatContent();
+  updateAllBadges();
 }
-
-// ════════════════════════════════════════════════════════════
-// ARAMA
-// ════════════════════════════════════════════════════════════
-document.getElementById('searchInput').addEventListener('input', () => {
-  if (activeCatId) renderProducts();
+function openNewSetModalAndAdd() {
+  const dd = document.getElementById('addSetDropdown');
+  if (dd) dd.classList.remove('open');
+  openNewSetModal();
+}
+document.addEventListener('click', e => {
+  const wrap = document.querySelector('.add-set-wrap');
+  if (wrap && !wrap.contains(e.target)) {
+    const dd = document.getElementById('addSetDropdown');
+    if (dd) dd.classList.remove('open');
+  }
+  const bm = document.getElementById('backupMenu');
+  const bb = e.target.closest('.top-icon-btn');
+  if (bm && !bb && !bm.contains(e.target)) bm.classList.remove('open');
 });
 
-// ════════════════════════════════════════════════════════════
-// BAŞLAT
-// ════════════════════════════════════════════════════════════
-renderSidebar();
+// ════════════ TASARIM MODAL ════════════
+function openDesignModal(key) {
+  currentDesignKey = key;
+  const [catId, ...np] = key.split('::');
+  const pname = np.join('::');
+  const cat = data.find(c=>c.id===catId);
+  if (!cat) return;
+  const prod = cat.products.find(p=>p.n===pname);
+  if (!prod) return;
+  document.getElementById('dmodalTitle').textContent = prod.n;
+  document.getElementById('dmodalSubtitle').textContent = `${cat.name} · ${prod.p > 0 ? '₺'+prod.p : 'Fiyat alınız'}`;
+  document.getElementById('noteTextarea').value = (designs[key] && designs[key].note) || '';
+  document.getElementById('dmodalSaveStatus').textContent = 'Otomatik kaydedilir';
+  renderDesignGrid();
+  document.getElementById('dmodalOverlay').classList.add('open');
+}
+function closeDesignModal(e) {
+  if (e && e.target !== document.getElementById('dmodalOverlay')) return;
+  if (currentDesignKey) {
+    const note = document.getElementById('noteTextarea').value;
+    if (!designs[currentDesignKey]) designs[currentDesignKey] = { images: [], note: '' };
+    designs[currentDesignKey].note = note;
+    if (designs[currentDesignKey].images.length === 0 && !note.trim()) {
+      delete designs[currentDesignKey];
+      dbDelete(currentDesignKey);
+    } else {
+      dbSave(currentDesignKey, designs[currentDesignKey]);
+    }
+  }
+  document.getElementById('dmodalOverlay').classList.remove('open');
+  currentDesignKey = null;
+  // Sayfayı yenile
+  if (currentPage === 'categories') renderCatContent();
+  else if (currentPage === 'designs') renderDesignsPage();
+  else if (currentPage === 'dashboard') renderDashboard();
+  else if (currentPage === 'sets' && activeSetId) renderSingleSetView(activeSetId);
+  updateAllBadges();
+}
+function saveDesignChanges() {
+  closeDesignModal({ target: document.getElementById('dmodalOverlay') });
+}
+function renderDesignGrid() {
+  const key = currentDesignKey;
+  const grid = document.getElementById('designGrid');
+  const d = designs[key];
+  if (!d || !d.images || d.images.length === 0) { grid.innerHTML = ''; return; }
+  grid.innerHTML = d.images.map(img => `
+    <div class="design-item">
+      <img class="design-item-img" src="${img.dataUrl}" alt="${escapeHtml(img.name)}" onclick="openLightbox('${img.id}')">
+      <div class="design-item-name" title="${escapeHtml(img.name)}">${escapeHtml(img.name)}</div>
+      <div class="design-item-actions">
+        <button onclick="downloadDesign('${img.id}')">⬇ İndir</button>
+        <button class="del" onclick="deleteDesign('${img.id}')">🗑 Sil</button>
+      </div>
+    </div>
+  `).join('');
+}
+function handleDesignUpload(e) {
+  const files = e.target.files;
+  if (!files || files.length === 0) return;
+  let processed = 0;
+  Array.from(files).forEach(file => {
+    if (!file.type.startsWith('image/')) {
+      processed++;
+      if (processed === files.length) e.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      if (!designs[currentDesignKey]) designs[currentDesignKey] = { images: [], note: '' };
+      designs[currentDesignKey].images.push({
+        id: 'img_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),
+        name: file.name,
+        dataUrl: ev.target.result,
+        ts: Date.now()
+      });
+      processed++;
+      if (processed === files.length) {
+        renderDesignGrid();
+        dbSave(currentDesignKey, designs[currentDesignKey]);
+        document.getElementById('dmodalSaveStatus').textContent = '✓ Kaydedildi';
+        e.target.value = '';
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function deleteDesign(imgId) {
+  if (!confirm('Bu görseli silmek istediğinize emin misiniz?')) return;
+  const d = designs[currentDesignKey];
+  if (!d) return;
+  d.images = d.images.filter(im => im.id !== imgId);
+  if (d.images.length === 0 && !(d.note && d.note.trim())) {
+    delete designs[currentDesignKey];
+    dbDelete(currentDesignKey);
+  } else {
+    dbSave(currentDesignKey, d);
+  }
+  renderDesignGrid();
+}
+function downloadDesign(imgId) {
+  const d = designs[currentDesignKey];
+  if (!d) return;
+  const img = d.images.find(im => im.id === imgId);
+  if (!img) return;
+  const a = document.createElement('a');
+  a.href = img.dataUrl;
+  a.download = img.name;
+  a.click();
+}
+
+// Sürükle bırak
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{
+  if (!document.getElementById('dmodalOverlay').classList.contains('open')) return;
+  e.preventDefault();
+  const z = document.getElementById('uploadZone');
+  if (z) z.classList.add('dragover');
+}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{
+  if (!document.getElementById('dmodalOverlay').classList.contains('open')) return;
+  e.preventDefault();
+  const z = document.getElementById('uploadZone');
+  if (z) z.classList.remove('dragover');
+}));
+document.addEventListener('drop', e => {
+  if (!document.getElementById('dmodalOverlay').classList.contains('open')) return;
+  e.preventDefault();
+  const files = e.dataTransfer.files;
+  if (files && files.length > 0) handleDesignUpload({ target: { files, value: '' } });
+});
+
+// Lightbox
+function openLightbox(imgId) {
+  const d = designs[currentDesignKey];
+  const img = d && d.images.find(im=>im.id===imgId);
+  if (!img) return;
+  document.getElementById('lightboxImg').src = img.dataUrl;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+// ════════════ EXPORT ════════════
+function exportBestsellers() {
+  if (selected.size === 0) return;
+  const rows = [];
+  data.forEach(c => c.products.forEach(p => {
+    if (selected.has(c.id+'::'+p.n)) rows.push([c.name, p.n, p.t, p.p > 0 ? p.p : 'Fiyat alınız', c.meta]);
+  }));
+  downloadCSV('cemilefendi_en_cok_satanlar.csv', ['Kategori','Ürün Adı','Tip','Toptan Fiyat (TL)','Ambalaj'], rows);
+}
+function exportSet(sid) {
+  const s = sets[sid];
+  const rows = [];
+  s.items.forEach(key => {
+    const [cId, ...np] = key.split('::');
+    const pname = np.join('::');
+    const c = data.find(x=>x.id===cId);
+    if (!c) return;
+    const prod = c.products.find(p=>p.n===pname);
+    if (!prod) return;
+    rows.push([c.name, prod.n, prod.t, prod.p > 0 ? prod.p : 'Fiyat alınız', c.meta]);
+  });
+  downloadCSV(`cemilefendi_set_${s.name.replace(/\s+/g,'_')}.csv`, ['Kategori','Ürün Adı','Tip','Toptan Fiyat (TL)','Ambalaj'], rows);
+}
+function downloadCSV(filename, headers, rows) {
+  const sep = ';';
+  const lines = [headers.join(sep)];
+  rows.forEach(r => lines.push(r.map(c => String(c).includes(sep) ? `"${c}"` : c).join(sep)));
+  const blob = new Blob(['\ufeff'+lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+// ════════════ YEDEKLEME ════════════
+function toggleBackupMenu() {
+  document.getElementById('backupMenu').classList.toggle('open');
+}
+function exportProject() {
+  document.getElementById('backupMenu').classList.remove('open');
+  const proj = {
+    version: 1,
+    exportDate: new Date().toISOString(),
+    designs: designs,
+    sets: Object.fromEntries(Object.entries(sets).map(([sid,s])=>[sid, { name:s.name, items:Array.from(s.items) }]))
+  };
+  const blob = new Blob([JSON.stringify(proj)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `cemilefendi_yedek_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+function importProject() {
+  document.getElementById('backupMenu').classList.remove('open');
+  document.getElementById('importFile').click();
+}
+function handleImportFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async ev => {
+    try {
+      const proj = JSON.parse(ev.target.result);
+      if (!proj.version || !proj.designs) throw new Error('Geçersiz dosya');
+      if (!confirm(`Bu yedeği yüklemek mevcut tüm verileri DEĞİŞTİRECEK.\n\nTarih: ${proj.exportDate ? new Date(proj.exportDate).toLocaleString('tr-TR') : 'bilinmiyor'}\nTasarım: ${Object.keys(proj.designs).length}\n\nDevam edilsin mi?`)) {
+        e.target.value = ''; return;
+      }
+      await dbClear();
+      Object.keys(designs).forEach(k=>delete designs[k]);
+      Object.entries(proj.designs).forEach(([key,val])=>{ designs[key] = val; dbSave(key, val); });
+      Object.keys(sets).forEach(k=>delete sets[k]);
+      if (proj.sets) Object.entries(proj.sets).forEach(([sid,s])=>{
+        sets[sid] = { name:s.name, items:new Set(s.items) };
+        const num = parseInt(sid.replace('set_',''));
+        if (!isNaN(num) && num >= setIdCounter) setIdCounter = num + 1;
+      });
+      navTo(currentPage);
+      alert(`✓ Yedek yüklendi! ${Object.keys(designs).length} tasarım, ${Object.keys(sets).length} set`);
+    } catch (err) { alert('Hata: ' + err.message); }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+async function clearAllData() {
+  document.getElementById('backupMenu').classList.remove('open');
+  if (!confirm('TÜM tasarımlar, setler ve seçimler silinecek. Devam?')) return;
+  if (!confirm('Son uyarı: Geri alınamaz. Yedek aldınız mı?')) return;
+  await dbClear();
+  Object.keys(designs).forEach(k=>delete designs[k]);
+  Object.keys(sets).forEach(k=>delete sets[k]);
+  selected.clear();
+  navTo(currentPage);
+  alert('Tüm veriler silindi.');
+}
+
+// ════════════ HELPERS ════════════
+function tagCls(t) {
+  if (!t) return '';
+  const l = t.toLowerCase();
+  if (l.includes('esans')||l.includes('aroma')) return 'esans';
+  if (l.includes('dökme')) return 'dokme';
+  if (l.includes('orika')) return 'orika';
+  if (l.includes('baharat')) return 'baharat';
+  if (l.includes('çocuk')||l.includes('bebek')) return 'cocuk';
+  return '';
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function updateAllBadges() {
+  // Sidebar badges
+  document.getElementById('navCatCount').textContent = data.length;
+  document.getElementById('navSetCount').textContent = Object.keys(sets).length;
+  document.getElementById('navBestCount').textContent = selected.size;
+  document.getElementById('navDesignCount').textContent = Object.keys(designs).length;
+  // Topbar
+  document.getElementById('statSelected').textContent = selected.size;
+  // Bottom panel
+  document.getElementById('bpCount').textContent = selected.size;
+  document.getElementById('bottomPanel').classList.toggle('show', selected.size > 0);
+  // Sel badge in cat page
+  const sb = document.getElementById('selBadge');
+  if (sb) {
+    sb.textContent = selected.size + ' seçili';
+    sb.classList.toggle('show', selected.size > 0);
+  }
+}
+
+// Search input
+document.getElementById('searchInput').addEventListener('input', () => {
+  if (currentPage === 'categories') renderCatContent();
+  else if (currentPage === 'designs') renderDesignsPage();
+});
+
+// ESC kapat
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (document.getElementById('lightbox').classList.contains('open')) closeLightbox();
+    else if (document.getElementById('dmodalOverlay').classList.contains('open')) saveDesignChanges();
+    else if (document.getElementById('modalOverlay').classList.contains('open')) closeModal({target:document.getElementById('modalOverlay')});
+  }
+});
+
+// ════════════ INIT ════════════
+async function init() {
+  try {
+    await initDB();
+    const stored = await dbLoadAll();
+    stored.forEach(d => { designs[d.key] = { images: d.images || [], note: d.note || '' }; });
+  } catch (err) { console.error('DB hata:', err); }
+  navTo('dashboard');
+}
+init();
 </script>
 </body>
 </html>
